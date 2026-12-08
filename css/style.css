@@ -93,6 +93,8 @@ p + p { margin-top: 12px; }
 .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .deux-col > div:first-child p { color: var(--texte-2); font-size: 1.0625rem; max-width: 34rem; }
 .apropos__visuel { display: grid; gap: 32px; }
+.apropos__photo { margin: 0; }
+.apropos__photo figcaption { margin-top: 8px; font-size: .8125rem; color: var(--texte-3); }
 .fiche { display: grid; }
 .fiche > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--trait); }
 .fiche > div:last-child { border-bottom: 1px solid var(--trait); }

@@ -28,6 +28,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - [ ] E-mail affiché : christopher.degboevi@anteor-togo.com (page Facebook). Le domaine anteor-togo.com n'affiche plus de site : vérifier que l'e-mail fonctionne
 - [ ] Horaires d'ouverture
 - [ ] Fichier original du logo ANTEOR (SVG ou PNG haute définition). Le logo du site (img/anteor-icone.svg, deux feuilles vertes) est redessiné d'après la photo de profil Facebook en 113 px : à remplacer par l'original. Ancienne note : Le site utilise le logo officiel du groupe Savana (baobab dans l'Afrique, vert #00A467), repris de savana-france.com et visible sur la façade du siège : accord du client à obtenir
+- [ ] Photo de groupe de l'inauguration (section « ANTEOR et le groupe Savana ») : © Flambeau des Démocrates, créditée. Même démarche que la photo aérienne
 - [ ] Photo aérienne du siège en haut de page : © Flambeau des Démocrates, créditée sur le site. Demander à ANTEOR l'original (souvent commandé par l'entreprise) ou l'autorisation du journal avant la mise en avant officielle
 - [ ] Photos réelles : boutique, équipe, champs d'essai, emballages des produits (les photos actuelles sont des images d'illustration)
 - [ ] Droits d'utilisation des photos d'illustration (banques d'images) à vérifier avant mise en ligne
