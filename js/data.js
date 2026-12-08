@@ -12,7 +12,7 @@ const SITE = {
   badge: 'Nouveau siège à Adidogomé',
   slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
   accroche:
-    "ANTEOR SAS, filiale du groupe Savana, fournit depuis 2008 des semences de qualité, des produits de protection des cultures, des engrais et des biostimulants aux agriculteurs, aux coopératives et aux revendeurs. Nous proposons aussi des solutions de traitement de l'eau et des produits chimiques pour l'industrie.",
+    "Filiale du groupe Savana, ANTEOR SAS approvisionne depuis 2008 en intrants les agriculteurs, les coopératives et les revendeurs togolais. Nous vendons aussi à l'industrie des produits chimiques et des solutions de traitement de l'eau.",
   whatsapp: '22891815726',          // numéro de la page Facebook et de East-West Seed
   telephone: '+228 91 81 57 26',
   telephone2: '+228 97 73 91 98',
@@ -92,7 +92,7 @@ const ACTUALITES = [
   {
     date: '2 décembre 2026',
     titre: 'Inauguration du nouveau siège à Adidogomé',
-    texte: "ANTEOR SAS a inauguré son nouveau siège à Adidogomé, au nord-ouest de Lomé, avec un entrepôt de 1 420 m². Le site rapproche l'entreprise des producteurs et facilite les livraisons.",
+    texte: "ANTEOR SAS a inauguré son nouveau siège à Adidogomé, au nord-ouest de Lomé, avec un entrepôt de 1 420 m². L'objectif annoncé lors de l'inauguration : rapprocher les intrants des producteurs.",
     lien: 'https://flambeaudesdemocrates.com/articles/togo-un-nouveau-siege-pour-rapprocher-anteor-des-producteurs/',
     source: 'Flambeau des Démocrates'
   },
