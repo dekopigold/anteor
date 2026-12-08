@@ -59,6 +59,28 @@
   });
   afficher('Tous');
 
+  // Vidéos : miniature d'abord, lecteur YouTube chargé seulement au clic
+  $$('.js-youtube').forEach((a) => { a.href = SITE.youtube; });
+  $('.js-videos').innerHTML = VIDEOS.map((v) => `
+    <article class="video">
+      <button class="video__lecteur" data-id="${esc(v.id)}" aria-label="Lire la vidéo : ${esc(v.titre)}">
+        <img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+        <span class="video__play" aria-hidden="true"></span>
+        <span class="video__duree">${esc(v.duree)}</span>
+      </button>
+      <h3>${esc(v.titre)}</h3>
+    </article>`).join('');
+  $('.js-videos').addEventListener('click', (e) => {
+    const b = e.target.closest('.video__lecteur');
+    if (!b) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  });
+
   // Actualités
   $('.js-actus').innerHTML = ACTUALITES.map((a) =>
     `<article class="actu"><time>${esc(a.date)}</time><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</article>`).join('');

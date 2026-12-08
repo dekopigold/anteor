@@ -12,7 +12,7 @@ const SITE = {
   badge: 'Nouveau siège à Adidogomé',
   slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
   accroche:
-    "ANTEOR SAS, filiale du groupe Savana, fournit depuis 2008 des semences de qualité, des produits de protection des cultures et des engrais aux agriculteurs, aux coopératives et aux revendeurs. Nous proposons aussi des solutions de traitement de l'eau et des produits chimiques pour l'industrie.",
+    "ANTEOR SAS, filiale du groupe Savana, fournit depuis 2008 des semences de qualité, des produits de protection des cultures, des engrais et des biostimulants aux agriculteurs, aux coopératives et aux revendeurs. Nous proposons aussi des solutions de traitement de l'eau et des produits chimiques pour l'industrie.",
   whatsapp: '22891815726',          // WhatsApp indiqué par East-West Seed (à confirmer)
   telephone: '+228 91 81 57 26',
   telephone2: '+228 97 73 91 98',
@@ -21,19 +21,34 @@ const SITE = {
   bp: '04 BP 530 Lomé, Togo',
   contact: 'Christopher Dégboèvi, directeur général',
   horaires: 'à confirmer',
+  youtube: 'https://www.youtube.com/@anteorsasgroupesavana3684',
   carte: 'https://www.google.com/maps?q=Adidogom%C3%A9+Lom%C3%A9+Togo&output=embed',
   portfolio: 'https://dekopigold.github.io/portfolio/'
 };
 
 const GAMMES = [
-  { titre: 'Semences', image: 'img/photos/gamme-semences.webp', texte: 'Semences améliorées de maïs et semences maraîchères. ANTEOR distribue au Togo les semences East-West Seed.' },
+  { titre: 'Semences', image: 'img/photos/gamme-semences.webp', texte: 'Maïs hybride SEMAX5 et semences maraîchères East-West Seed : tomates DIVA F1 et ANITA F1, piment PIQUANTE RED F1, betterave JOLY RED.' },
   { titre: 'Protection des cultures', image: 'img/photos/gamme-insecticides.webp', texte: "Insecticides, herbicides et fongicides, dont des solutions contre la chenille légionnaire d'automne." },
-  { titre: 'Nutrition des plantes', image: 'img/photos/gamme-fongicides.webp', texte: 'Engrais pour nourrir les cultures vivrières et maraîchères.' },
+  { titre: 'Nutrition des plantes', image: 'img/photos/gamme-fongicides.webp', texte: 'Engrais et biostimulants, comme SMARTFOIL et BIOSOL / MYCO’SOL, pour nourrir les cultures et les aider à résister aux stress.' },
   { titre: 'Biocontrôle', image: 'img/photos/gamme-biocontrole.webp', texte: "Pièges contre les mouches des fruits et produits d'origine biologique." },
   { titre: 'Eau et industrie', image: 'img/photos/gamme-herbicides.webp', texte: "Solutions de traitement de l'eau, produits chimiques et équipements pour l'industrie." }
 ];
 
 const PRODUITS = [
+  {
+    nom: 'Tomate DIVA F1',
+    image: 'img/photos/produit-diva.webp',
+    type: 'Semence',
+    texte: "Variété de tomate East-West Seed suivie par ANTEOR dans des parcelles du sud du Togo, de la culture jusqu'à la récolte.",
+    prix: 'Prix sur demande'
+  },
+  {
+    nom: 'SMARTFOIL',
+    image: 'img/photos/produit-smartfoil.webp',
+    type: 'Biostimulant',
+    texte: 'Biostimulant qui aide les cultures à supporter les stress abiotiques, comme la chaleur ou le manque d’eau, pour de meilleurs rendements.',
+    prix: 'Prix sur demande'
+  },
   {
     nom: 'EMACOT 050 WG',
     image: 'img/photos/produit-emacot.webp',
@@ -62,6 +77,13 @@ const PRODUITS = [
     texte: "Essayé en 2022 dans une ferme-école de Tsévié. Récolte vers 100 jours. Les plants ont bien résisté à la verse et les feuilles, encore vertes à la récolte, servent de fourrage.",
     prix: 'Prix sur demande'
   }
+];
+
+const VIDEOS = [
+  { id: '-4Ko9cZoGVw', titre: "Produire SEMAX 5, c'est opter pour une bonne récolte", duree: '1:39' },
+  { id: 'R2pE8k16-5I', titre: 'La tomate DIVA F1 en récolte au sud du Togo', duree: '2:20' },
+  { id: '87KM0H0UceM', titre: 'SMARTFOIL contre les stress abiotiques', duree: '4:22' },
+  { id: 'S8_txB19AJM', titre: 'Journée commentée sur le piment PIQUANTE RED F1', duree: '2:00' }
 ];
 
 const ACTUALITES = [

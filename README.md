@@ -10,6 +10,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 | Ajouter / retirer un produit, mettre un prix | `js/data.js` → `PRODUITS` (`prix: '10 000 F'`) |
 | Gammes (insecticides, herbicides…) | `js/data.js` → `GAMMES` |
 | Actualités | `js/data.js` → `ACTUALITES` |
+| Vidéos YouTube affichées | `js/data.js` → `VIDEOS` (identifiant de la vidéo, titre, durée) |
 | Questions fréquentes | `js/data.js` → `FAQ` (et le bloc FAQPage dans `index.html`) |
 | Couleurs | `css/style.css` → `:root` |
 | Après chaque modification du CSS ou du JS | Augmenter `?v=` dans `index.html` (ex. `?v=3`) pour que les téléphones chargent la nouvelle version |
@@ -32,6 +33,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - [ ] Liste complète des produits homologués et prix (ou garder « Prix sur demande »)
 - [ ] Livraison : zones et conditions
 - [ ] Liens Facebook / TikTok / LinkedIn
+- [ ] Logo : la chaîne YouTube utilise un ancien logo « Groupe Savana » (deux feuilles vertes). Le site garde le baobab, logo actuel du groupe visible sur le siège. Confirmer lequel utiliser
 - [ ] Confirmer « présent dans 16 pays » pour le groupe Savana
 
 ## Sources utilisées (décembre 2026)
@@ -39,6 +41,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - Flambeau des Démocrates (décembre 2026) : inauguration du siège d'Adidogomé le 2 décembre 2026, entrepôt de 1 420 m², DG Christopher Dégboèvi, activités, groupe présent dans 16 pays
 - East-West Seed, liste des distributeurs : Anteor SAS, WhatsApp +228 91 81 57 26 / +228 97 73 91 98
 - GoAfricaOnline : fiche ANTEOR SAS (ancien site anteor-togo.com, hors ligne)
+- Chaîne YouTube ANTEOR SAS : Groupe Savana (@anteorsasgroupesavana3684) : présentation (engrais, biostimulants, appui technique dans les régions), produits DIVA F1, ANITA F1, PIQUANTE RED F1, JOLY RED, SMARTFOIL, BIOSOL / MYCO'SOL
 - savana-france.com : logo officiel du groupe (img/savana-logo.svg, img/savana-icone.svg)
 
 - savana-france.com, page distributeurs Togo : ANTEOR (2008), adresse, contact, gammes
