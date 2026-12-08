@@ -11,7 +11,9 @@
 //
 //  Champs : nom, gamme (voir GAMMES_CATALOGUE), ma (matière active),
 //  cultures (voir CULTURES), texte, togo (true = déjà présenté au Togo
-//  par ANTEOR : salon, vidéo, essai), homologation (numéro, facultatif).
+//  par ANTEOR : salon, vidéo, essai), homologation (numéro, facultatif),
+//  image (photo du produit, facultatif : WebP 640 × 400 px, moins de 60 Ko,
+//  à ranger dans img/produits/). Sans image, la fiche reste en texte seul.
 //
 //  Écartés volontairement (à ne pas ajouter sans avis d'ANTEOR) :
 //  produits à base d'atrazine, de diuron, de chlorpyriphos ou de
@@ -28,7 +30,7 @@ const CULTURES = ['Maïs', 'Riz', 'Coton', 'Cacao et café', 'Maraîchage', 'Fru
 
 const CATALOGUE = [
   // --- Insecticides contre les chenilles
-  { nom: 'EMACOT 050 WG', gamme: 'Insecticides', ma: 'Émamectine benzoate 50 g/kg', cultures: ['Maïs', 'Maraîchage', 'Coton'], togo: true,
+  { nom: 'EMACOT 050 WG', image: 'img/photos/produit-emacot.webp', gamme: 'Insecticides', ma: 'Émamectine benzoate 50 g/kg', cultures: ['Maïs', 'Maraîchage', 'Coton'], togo: true,
     texte: "Granulés à diluer contre la chenille légionnaire d'automne et les autres chenilles. Présenté par ANTEOR au MITA 2024." },
   { nom: 'EMACOT 019 EC', gamme: 'Insecticides', ma: 'Émamectine benzoate', cultures: ['Maïs', 'Maraîchage'],
     texte: 'Version liquide de la même matière active, pour les chenilles des cultures maraîchères et du maïs.' },
@@ -194,15 +196,15 @@ const CATALOGUE = [
     texte: 'Régulateur qui freine la croissance végétative du cotonnier au profit des capsules.' },
 
   // --- Biocontrôle et pièges
-  { nom: 'Piège M3', gamme: 'Biocontrôle', cultures: ['Fruitiers', 'Maraîchage'], togo: true,
+  { nom: 'Piège M3', image: 'img/photos/produit-piege-m3.webp', gamme: 'Biocontrôle', cultures: ['Fruitiers', 'Maraîchage'], togo: true,
     texte: 'Station-appât contre les mouches des fruits, à suspendre dans les vergers. Présenté au MITA 2024.' },
-  { nom: 'Piège INVADER', gamme: 'Biocontrôle', ma: 'Méthyl eugénol + spinosad', cultures: ['Fruitiers'], togo: true,
+  { nom: 'Piège INVADER', image: 'img/photos/produit-piege-invader.webp', gamme: 'Biocontrôle', ma: 'Méthyl eugénol + spinosad', cultures: ['Fruitiers'], togo: true,
     texte: 'Attire et élimine les mâles des mouches des fruits pour faire baisser leur nombre dans le verger.' },
   { nom: 'INVADER-B-LOK', gamme: 'Biocontrôle', ma: 'Méthyl eugénol', cultures: ['Fruitiers'],
     texte: 'Bloc attractif longue durée contre les mouches des fruits de la mangue et des agrumes.' },
 
   // --- Nutrition et biostimulants
-  { nom: 'SMARTFOIL', gamme: 'Nutrition et biostimulants', ma: 'Métabolites de levure', cultures: ['Maraîchage', 'Maïs', 'Fruitiers', 'Vivriers'], togo: true,
+  { nom: 'SMARTFOIL', image: 'img/photos/produit-smartfoil.webp', gamme: 'Nutrition et biostimulants', ma: 'Métabolites de levure', cultures: ['Maraîchage', 'Maïs', 'Fruitiers', 'Vivriers'], togo: true,
     texte: "Biostimulant qui aide les plantes à supporter la chaleur et le manque d'eau." },
   { nom: "MYCO'SOL", gamme: 'Nutrition et biostimulants', ma: 'Champignons mycorhiziens', cultures: ['Maraîchage', 'Maïs', 'Fruitiers', 'Vivriers'], togo: true,
     texte: "Améliore l'enracinement et l'absorption de l'eau et des éléments nutritifs." },
@@ -230,9 +232,9 @@ const CATALOGUE = [
     texte: 'Adjuvant à ajouter à la bouillie pour mieux mouiller et couvrir le feuillage.' },
 
   // --- Semences
-  { nom: 'Maïs hybride SEMAX5', gamme: 'Semences', cultures: ['Maïs'], togo: true,
+  { nom: 'Maïs hybride SEMAX5', image: 'img/photos/produit-semax5.webp', gamme: 'Semences', cultures: ['Maïs'], togo: true,
     texte: "Essayé en 2022 à Tsévié avec l'ICAT Zio : récolte vers 100 jours, bonne tenue contre la verse." },
-  { nom: 'Tomate DIVA F1', gamme: 'Semences', cultures: ['Maraîchage'], togo: true,
+  { nom: 'Tomate DIVA F1', image: 'img/photos/produit-diva.webp', gamme: 'Semences', cultures: ['Maraîchage'], togo: true,
     texte: 'Tomate hybride East-West Seed suivie par ANTEOR dans des parcelles du sud du Togo.' },
   { nom: 'Piment PIQUANTE RED F1', gamme: 'Semences', cultures: ['Maraîchage'], togo: true,
     texte: "Piment hybride présenté par ANTEOR lors d'une journée au champ." },

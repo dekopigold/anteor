@@ -9,7 +9,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 | Téléphone, WhatsApp, e-mail, adresse, horaires | `js/data.js` → `SITE` |
 | Ajouter / retirer un produit, mettre un prix | `js/data.js` → `PRODUITS` (`prix: '10 000 F'`) |
 | Gammes (insecticides, herbicides…) | `js/data.js` → `GAMMES` |
-| Page produits complète (`produits.html`) : ajouter / retirer un produit, numéro d'homologation | `js/catalogue.js` → `CATALOGUE` (champ `homologation`, `togo: true` pour le badge « Déjà présenté au Togo ») |
+| Page produits complète (`produits.html`) : ajouter / retirer un produit, numéro d'homologation | `js/catalogue.js` → `CATALOGUE` (champ `homologation`, `togo: true` pour le badge « Déjà présenté au Togo », `image` pour la photo : WebP 640 × 400 px, moins de 60 Ko, dans `img/produits/`) |
 | Mot du directeur (photo, message, citation) | `js/data.js` → `DIRECTEUR` : `photo` (chemin de l'image), `credit` (crédit affiché sous la photo, vide si c'est une photo d'ANTEOR), `message` (un paragraphe par ligne) |
 | Actualités | `js/data.js` → `ACTUALITES` |
 | Vidéos YouTube affichées | `js/data.js` → `VIDEOS` (identifiant de la vidéo, titre, durée) |
@@ -35,6 +35,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - [ ] Droits d'utilisation des photos d'illustration (banques d'images) à vérifier avant mise en ligne
 - [ ] Liste complète des produits homologués et prix (ou garder « Prix sur demande »)
 - [ ] **Avant la mise en ligne de `produits.html`** : faire valider par ANTEOR la liste de `js/catalogue.js` (101 produits repris du catalogue Savana). Retirer ce qui n'est pas vendu ou pas homologué au Togo, ajouter les numéros d'homologation, confirmer les matières actives marquées « à confirmer »
+- [ ] Photos des produits (page produits) : demander au groupe Savana sa photothèque officielle (photos d'emballage) avec l'accord pour le site d'ANTEOR. Seuls 6 produits ont une photo pour l'instant
 - [ ] Livraison : zones et conditions
 - [ ] Liens Facebook / TikTok / LinkedIn
 - [ ] Logo : la chaîne YouTube utilise un ancien logo « Groupe Savana » (deux feuilles vertes). Le site garde le baobab, logo actuel du groupe visible sur le siège. Confirmer lequel utiliser
