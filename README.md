@@ -55,7 +55,7 @@ Le potentiel de rendement de 12,4 t/ha annoncé pour SEMAX5 n'est pas affiché :
 
 ## Technique
 
-HTML, CSS et JavaScript sans dépendance ni compilation. `index.html`, `css/style.css`, `js/data.js`, `js/main.js`, `img/`. Pas d'`alert()`/`confirm()`.
+HTML, CSS et JavaScript sans compilation. Seule bibliothèque : GSAP 3.15.1 (avec ScrollTrigger et SplitText), copiée dans `js/vendor/` pour ne dépendre d'aucun CDN. Les animations sont dans `js/animations.js` : si GSAP ne charge pas, ou si le téléphone demande moins d'animations, tout le contenu reste affiché normalement. `index.html`, `css/style.css`, `js/data.js`, `js/main.js`, `img/`. Pas d'`alert()`/`confirm()`.
 
 Tester en local : `py -m http.server 8080 --directory anteor` puis http://localhost:8080 (vérifier à 375 px et sur ordinateur).
 

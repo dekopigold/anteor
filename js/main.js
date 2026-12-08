@@ -50,6 +50,7 @@
         </div>
         </div>
       </article>`).join('');
+    document.dispatchEvent(new CustomEvent('produits:maj'));
   };
   filtres.addEventListener('click', (e) => {
     const b = e.target.closest('.filtre');
