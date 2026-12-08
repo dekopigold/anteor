@@ -106,6 +106,18 @@ const VIDEOS = [
   { id: 'S8_txB19AJM', titre: 'Journée commentée sur le piment PIQUANTE RED F1', duree: '2:00' }
 ];
 
+// Vidéo TikTok mise en avant dans la section vidéos (reportage d'un média, pas d'ANTEOR).
+// La miniature est copiée dans le site et ouvre la vidéo sur TikTok.
+const TIKTOK = {
+  id: '7714963192740416807',
+  compte: 'TogoPub',
+  lien: 'https://www.tiktok.com/@togopubtiktok/video/7714963192740416807',
+  image: 'img/photos/tiktok-inauguration.webp',
+  titre: "L'inauguration du siège d'Adidogomé, filmée par TogoPub",
+  texte: "Coupure du ruban et visite du nouveau siège d'ANTEOR et du groupe Savana, le 2 décembre 2026. Reportage du média togolais TogoPub, publié sur TikTok.",
+  duree: '2:44'
+};
+
 const ACTUALITES = [
   {
     date: '2 décembre 2026',

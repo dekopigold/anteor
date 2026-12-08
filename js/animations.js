@@ -52,7 +52,7 @@
     glisse('.directeur__portrait, .directeur__citation, .directeur__signature');
     glisse('.carte-gamme');
     glisse('.produit');
-    glisse('.video');
+    glisse('.vedette, .video');
     glisse('.actu', 12);
     glisse('.formulaire');
 

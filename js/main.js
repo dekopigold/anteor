@@ -100,6 +100,24 @@
     b.replaceWith(f);
   });
 
+  // Vidéo TikTok à la une
+  if (typeof TIKTOK !== 'undefined' && TIKTOK.id) {
+    const t = TIKTOK;
+    $('.js-tiktok-image').src = t.image;
+    $('.js-tiktok-duree').textContent = t.duree;
+    $('.js-tiktok-compte').textContent = `TikTok · ${t.compte}`;
+    $('.js-tiktok-titre').textContent = t.titre;
+    $('.js-tiktok-texte').textContent = t.texte;
+    $('.js-tiktok-lien').href = t.lien;
+    // TikTok bloque souvent la lecture intégrée (surtout sur téléphone) : la miniature
+    // ouvre donc la vidéo sur TikTok, dans l'application si elle est installée.
+    const lecteur = $('.js-tiktok-lecteur');
+    lecteur.href = t.lien;
+    lecteur.setAttribute('aria-label', `Voir la vidéo sur TikTok : ${t.titre}`);
+  } else {
+    $('.js-tiktok').remove();
+  }
+
   // Actualités
   $('.js-actus').innerHTML = ACTUALITES.map((a) =>
     `<article class="actu"><time class="etiquette">${esc(a.date)}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</div></article>`).join('');
