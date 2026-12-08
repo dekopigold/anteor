@@ -12,6 +12,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 | Actualités | `js/data.js` → `ACTUALITES` |
 | Questions fréquentes | `js/data.js` → `FAQ` (et le bloc FAQPage dans `index.html`) |
 | Couleurs | `css/style.css` → `:root` |
+| Après chaque modification du CSS ou du JS | Augmenter `?v=` dans `index.html` (ex. `?v=3`) pour que les téléphones chargent la nouvelle version |
 | Photos | `img/photos/` (WebP). Retouche : recadrage, contraste +6 %, saturation +5 %, ton légèrement chaud, netteté |
 | Image d'aperçu WhatsApp / Facebook | `img/apercu-partage.jpg` (1200 × 630) |
 | Titre Google, description, adresse du site | `<head>` de `index.html` + `sitemap.xml` + `robots.txt` |
