@@ -35,7 +35,8 @@ const SITE = {
 const DIRECTEUR = {
   nom: 'Christopher Dégboèvi',
   titre: 'Directeur général d’ANTEOR SAS',
-  photo: '',
+  photo: 'img/photos/directeur-general.webp',
+  credit: 'Photo © Flambeau des Démocrates',
   initiales: 'CD',
   parcours: "Ingénieur agroéconomiste, il était directeur commercial d'ANTEOR Togo avant d'en prendre la direction générale.",
   message: '',

@@ -30,7 +30,7 @@
   // Mot du directeur
   const dg = DIRECTEUR;
   $('.js-dg-portrait').innerHTML = dg.photo
-    ? `<img src="${esc(dg.photo)}" alt="${esc(dg.nom)}, ${esc(dg.titre)}" width="420" height="520" loading="lazy">`
+    ? `<img src="${esc(dg.photo)}" alt="${esc(dg.nom)}, ${esc(dg.titre)}" width="480" height="600" loading="lazy">${dg.credit ? `<small class="directeur__credit">${esc(dg.credit)}</small>` : ''}`
     : `<div class="directeur__initiales" role="img" aria-label="${esc(dg.nom)}"><span>${esc(dg.initiales)}</span></div>`;
   $('.js-dg-message').innerHTML = dg.message ? dg.message.split('\n').filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('') : '';
   $('.js-dg-citation').textContent = `« ${dg.citation} »`;
@@ -49,18 +49,20 @@
   const types = ['Tous', ...new Set(PRODUITS.map((p) => p.type))];
   const filtres = $('.js-filtres');
   filtres.innerHTML = types.map((t, i) => `<button class="filtre${i ? '' : ' actif'}" data-type="${esc(t)}">${esc(t)}</button>`).join('');
+  // « Prix sur demande » n'est pas affiché : le lien dit déjà « Demander le prix »
+  const aPrix = (p) => p.prix && !/sur demande/i.test(p.prix);
   const afficher = (type) => {
     const liste = type === 'Tous' ? PRODUITS : PRODUITS.filter((p) => p.type === type);
     $('.js-produits').innerHTML = liste.map((p) => `
       <article class="produit">
         <img class="produit__img" src="${p.image}" alt="${esc(p.nom)}" width="736" height="460" loading="lazy">
         <div class="produit__corps">
-        <span class="produit__type">${esc(p.type)}</span>
+        <span class="etiquette">${esc(p.type)}</span>
         <h3>${esc(p.nom)}</h3>
         <p>${esc(p.texte)}</p>
         <div class="produit__bas">
-          <span class="prix">${esc(p.prix)}</span>
-          <a class="btn btn--petit" target="_blank" rel="noopener" href="${wa(`Bonjour ANTEOR, je suis intéressé(e) par : ${p.nom}. Pouvez-vous m'envoyer le prix et la disponibilité ?`)}">Commander</a>
+          ${aPrix(p) ? `<span class="prix">${esc(p.prix)}</span>` : ''}
+          <a class="lien-wa" target="_blank" rel="noopener" href="${wa(`Bonjour ANTEOR, je suis intéressé(e) par : ${p.nom}. Pouvez-vous m'envoyer le prix et la disponibilité ?`)}">${aPrix(p) ? 'Commander' : 'Demander le prix'}</a>
         </div>
         </div>
       </article>`).join('');
@@ -100,7 +102,7 @@
 
   // Actualités
   $('.js-actus').innerHTML = ACTUALITES.map((a) =>
-    `<article class="actu"><time>${esc(a.date)}</time><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</article>`).join('');
+    `<article class="actu"><time class="etiquette">${esc(a.date)}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</div></article>`).join('');
 
   // FAQ
   $('.js-faq').innerHTML = FAQ.map((f) =>

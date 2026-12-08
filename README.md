@@ -9,7 +9,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 | Téléphone, WhatsApp, e-mail, adresse, horaires | `js/data.js` → `SITE` |
 | Ajouter / retirer un produit, mettre un prix | `js/data.js` → `PRODUITS` (`prix: '10 000 F'`) |
 | Gammes (insecticides, herbicides…) | `js/data.js` → `GAMMES` |
-| Mot du directeur (photo, message, citation) | `js/data.js` → `DIRECTEUR` : `photo: 'img/directeur.webp'`, `message` (un paragraphe par ligne) |
+| Mot du directeur (photo, message, citation) | `js/data.js` → `DIRECTEUR` : `photo` (chemin de l'image), `credit` (crédit affiché sous la photo, vide si c'est une photo d'ANTEOR), `message` (un paragraphe par ligne) |
 | Actualités | `js/data.js` → `ACTUALITES` |
 | Vidéos YouTube affichées | `js/data.js` → `VIDEOS` (identifiant de la vidéo, titre, durée) |
 | Questions fréquentes | `js/data.js` → `FAQ` (et le bloc FAQPage dans `index.html`) |
@@ -37,7 +37,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - [ ] Logo : la chaîne YouTube utilise un ancien logo « Groupe Savana » (deux feuilles vertes). Le site garde le baobab, logo actuel du groupe visible sur le siège. Confirmer lequel utiliser
 - [ ] Confirmer « présent dans 16 pays » pour le groupe Savana
 
-- [ ] Photo portrait du directeur général Christopher Dégboèvi (format vertical, bonne lumière) : en attendant, ses initiales s'affichent
+- [ ] Photo du directeur général : le site affiche pour l'instant sa photo au pupitre lors de l'inauguration (© Flambeau des Démocrates, créditée sous la photo, img/photos/directeur-general.webp). Demander un vrai portrait (format vertical, bonne lumière) ou l'accord du journal
 - [ ] Mot du directeur : texte rédigé ou validé par lui. En attendant, le site affiche sa phrase publique de l'inauguration, avec la source
 
 ## Sources utilisées (décembre 2026)
