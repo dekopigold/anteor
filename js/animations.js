@@ -19,16 +19,7 @@
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.defaults({ ease: EASE, duration: 0.6 });
 
-    // --- En-tête : se range quand on descend, revient quand on remonte
-    const entete = $('.entete');
-    ScrollTrigger.create({
-      start: 160,
-      end: 'max',
-      onUpdate: (self) => {
-        if ($('.menu').classList.contains('ouvert')) return;
-        gsap.to(entete, { yPercent: self.direction === 1 ? -100 : 0, duration: 0.3, overwrite: true });
-      }
-    });
+    // En-tête : il reste toujours visible (pas de masquage au défilement).
 
     // --- Haut de page : le titre monte ligne par ligne, une seule fois
     const h1 = $('.hero h1');
