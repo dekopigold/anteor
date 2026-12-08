@@ -1,35 +1,36 @@
 // =============================================================
-//  ANTEOR, Groupe SAVANA (Togo) : tout le contenu modifiable est ici.
+//  ANTEOR SAS, Groupe Savana (Togo) : tout le contenu modifiable est ici.
 //  Les mentions « à confirmer » viennent de sources publiques non
 //  vérifiées par le client : voir la liste dans README.md.
 // =============================================================
 
 const SITE = {
-  nom: 'ANTEOR',
-  sousTitre: 'Groupe SAVANA',
+  nom: 'ANTEOR SAS',
+  sousTitre: 'Groupe Savana',
   depuis: 2008,
-  formeJuridique: 'SARL (à confirmer)',
-  badge: 'Djidjolé, Lomé',
-  slogan: 'Produits phytosanitaires et semences SAVANA au Togo',
+  formeJuridique: 'SAS',
+  badge: 'Nouveau siège à Adidogomé',
+  slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
   accroche:
-    "ANTEOR distribue au Togo les produits du groupe français SAVANA depuis 2008. Nous vendons des insecticides, herbicides, fongicides, traitements de semences et pièges de biocontrôle aux agriculteurs, aux coopératives et aux revendeurs.",
-  whatsapp: '22891631405',          // à confirmer : numéro WhatsApp actif ?
-  telephone: '+228 91 63 14 05',
-  email: 'anteor.togo@gmail.com',
-  adresse: 'Pavé Djidjolé, face au commissariat',
+    "ANTEOR SAS, filiale du groupe Savana, fournit depuis 2008 des semences de qualité, des produits de protection des cultures et des engrais aux agriculteurs, aux coopératives et aux revendeurs. Nous proposons aussi des solutions de traitement de l'eau et des produits chimiques pour l'industrie.",
+  whatsapp: '22891815726',          // WhatsApp indiqué par East-West Seed (à confirmer)
+  telephone: '+228 91 81 57 26',
+  telephone2: '+228 97 73 91 98',
+  email: 'anteor.togo@gmail.com',   // à confirmer : adresse toujours utilisée ?
+  adresse: 'Adidogomé, Lomé (adresse précise à confirmer)',
   bp: '04 BP 530 Lomé, Togo',
-  contact: 'Jeannette ATCHIKITI',
+  contact: 'Christopher Dégboèvi, directeur général',
   horaires: 'à confirmer',
-  carte: 'https://www.google.com/maps?q=Djidjol%C3%A9+Lom%C3%A9+Togo&output=embed',
+  carte: 'https://www.google.com/maps?q=Adidogom%C3%A9+Lom%C3%A9+Togo&output=embed',
   portfolio: 'https://dekopigold.github.io/portfolio/'
 };
 
 const GAMMES = [
-  { titre: 'Insecticides', image: 'img/photos/gamme-insecticides.webp', texte: "Contre les insectes ravageurs, dont la chenille légionnaire d'automne sur le maïs." },
-  { titre: 'Herbicides', image: 'img/photos/gamme-herbicides.webp', texte: 'Pour désherber les parcelles avant le semis ou pendant la culture.' },
-  { titre: 'Fongicides', image: 'img/photos/gamme-fongicides.webp', texte: 'Contre les maladies des plantes causées par des champignons.' },
-  { titre: 'Traitement de semences', image: 'img/photos/gamme-semences.webp', texte: 'Protège la graine dans le sol jusqu’à la levée.' },
-  { titre: 'Biocontrôle', image: 'img/photos/gamme-biocontrole.webp', texte: "Pièges contre les mouches des fruits et produits d'origine biologique." }
+  { titre: 'Semences', image: 'img/photos/gamme-semences.webp', texte: 'Semences améliorées de maïs et semences maraîchères. ANTEOR distribue au Togo les semences East-West Seed.' },
+  { titre: 'Protection des cultures', image: 'img/photos/gamme-insecticides.webp', texte: "Insecticides, herbicides et fongicides, dont des solutions contre la chenille légionnaire d'automne." },
+  { titre: 'Nutrition des plantes', image: 'img/photos/gamme-fongicides.webp', texte: 'Engrais pour nourrir les cultures vivrières et maraîchères.' },
+  { titre: 'Biocontrôle', image: 'img/photos/gamme-biocontrole.webp', texte: "Pièges contre les mouches des fruits et produits d'origine biologique." },
+  { titre: 'Eau et industrie', image: 'img/photos/gamme-herbicides.webp', texte: "Solutions de traitement de l'eau, produits chimiques et équipements pour l'industrie." }
 ];
 
 const PRODUITS = [
@@ -65,6 +66,13 @@ const PRODUITS = [
 
 const ACTUALITES = [
   {
+    date: '2 décembre 2026',
+    titre: 'Inauguration du nouveau siège à Adidogomé',
+    texte: "ANTEOR SAS a inauguré son nouveau siège à Adidogomé, au nord-ouest de Lomé, avec un entrepôt de 1 420 m². Le site rapproche l'entreprise des producteurs et facilite les livraisons.",
+    lien: 'https://flambeaudesdemocrates.com/articles/togo-un-nouveau-siege-pour-rapprocher-anteor-des-producteurs/',
+    source: 'Flambeau des Démocrates'
+  },
+  {
     date: '2024',
     titre: 'ANTEOR au MITA 2024',
     texte: "Sur notre stand, nous avons présenté l'insecticide EMACOT 050 WG contre la chenille légionnaire et les pièges M3 et INVADER contre les mouches des fruits."
@@ -77,7 +85,7 @@ const ACTUALITES = [
 ];
 
 const FAQ = [
-  { q: 'Où acheter les produits SAVANA au Togo ?', r: 'Chez ANTEOR, Pavé Djidjolé, face au commissariat, à Lomé.' },
+  { q: 'Où acheter les produits Savana au Togo ?', r: 'Chez ANTEOR SAS, au nouveau siège d’Adidogomé à Lomé.' },
   { q: 'Vendez-vous aux coopératives et aux projets ?', r: 'Oui. Envoyez-nous sur WhatsApp vos cultures, les superficies et les quantités voulues, et nous vous faisons un devis.' },
   { q: 'Livrez-vous à l’intérieur du pays ?', r: 'Zones et conditions de livraison à confirmer. Écrivez-nous sur WhatsApp en indiquant votre ville.' },
   { q: 'Pouvez-vous nous conseiller sur un traitement ?', r: 'Oui. Indiquez la culture et le problème observé, avec une photo si possible.' }

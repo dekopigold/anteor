@@ -8,10 +8,12 @@
   $('.js-depuis').textContent = SITE.badge;
   $('.js-slogan').textContent = SITE.slogan;
   $('.js-accroche').textContent = SITE.accroche;
-  $('.js-adresse').textContent = `${SITE.adresse}, Lomé`;
+  $('.js-adresse').textContent = SITE.adresse;
   $('.js-bp').textContent = SITE.bp;
   $('.js-tel').textContent = SITE.telephone;
   $('.js-tel').href = 'tel:' + SITE.telephone.replace(/\s/g, '');
+  $('.js-tel2').textContent = SITE.telephone2;
+  $('.js-tel2').href = 'tel:' + SITE.telephone2.replace(/\s/g, '');
   $('.js-email').textContent = SITE.email;
   $('.js-email').href = 'mailto:' + SITE.email;
   $('.js-contact').textContent = SITE.contact;
@@ -59,7 +61,7 @@
 
   // Actualités
   $('.js-actus').innerHTML = ACTUALITES.map((a) =>
-    `<article class="actu"><time>${esc(a.date)}</time><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p></article>`).join('');
+    `<article class="actu"><time>${esc(a.date)}</time><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</article>`).join('');
 
   // FAQ
   $('.js-faq').innerHTML = FAQ.map((f) =>
