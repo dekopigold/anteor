@@ -5,7 +5,6 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Textes de base
-  $('.js-depuis').textContent = SITE.badge;
   $('.js-slogan').textContent = SITE.slogan;
   $('.js-accroche').textContent = SITE.accroche;
   $('.js-adresse').textContent = SITE.adresse;
@@ -120,7 +119,7 @@
 
   // Actualités
   $('.js-actus').innerHTML = ACTUALITES.map((a) =>
-    `<article class="actu"><time class="etiquette">${esc(a.date)}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</div></article>`).join('');
+    `<article class="actu"><time class="actu__date">${esc(a.date)}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>${a.lien ? `<a class="actu__lien" href="${esc(a.lien)}" target="_blank" rel="noopener">Lire l'article (${esc(a.source)})</a>` : ''}</div></article>`).join('');
 
   // FAQ
   $('.js-faq').innerHTML = FAQ.map((f) =>

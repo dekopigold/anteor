@@ -9,7 +9,6 @@ const SITE = {
   sousTitre: 'Groupe Savana',
   depuis: 2008,
   formeJuridique: 'SAS',
-  badge: 'Nouveau siège à Adidogomé',
   slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
   accroche:
     "Filiale du groupe Savana, ANTEOR SAS approvisionne depuis 2008 en intrants les agriculteurs, les coopératives et les revendeurs togolais. Nous vendons aussi à l'industrie des produits chimiques et des solutions de traitement de l'eau.",

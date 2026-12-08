@@ -48,7 +48,7 @@
         onEnter: (lot) => gsap.from(lot, { y: decalage, stagger: 0.05, duration: 0.5, clearProps: 'transform' })
       });
     };
-    glisse('main section:not(.hero) h2', 12);
+    glisse('main section:not(.hero) h2:not(.sr-only)', 12);
     glisse('.directeur__portrait, .directeur__citation, .directeur__signature');
     glisse('.carte-gamme');
     glisse('.produit');
