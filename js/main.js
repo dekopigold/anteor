@@ -61,6 +61,8 @@
 
   // Vidéos : miniature d'abord, lecteur YouTube chargé seulement au clic
   $$('.js-youtube').forEach((a) => { a.href = SITE.youtube; });
+  $$('.js-facebook').forEach((a) => { a.href = SITE.facebook; });
+  $$('.js-linkedin').forEach((a) => { a.href = SITE.linkedin; });
   $('.js-videos').innerHTML = VIDEOS.map((v) => `
     <article class="video">
       <button class="video__lecteur" data-id="${esc(v.id)}" aria-label="Lire la vidéo : ${esc(v.titre)}">

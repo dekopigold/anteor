@@ -13,15 +13,17 @@ const SITE = {
   slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
   accroche:
     "ANTEOR SAS, filiale du groupe Savana, fournit depuis 2008 des semences de qualité, des produits de protection des cultures, des engrais et des biostimulants aux agriculteurs, aux coopératives et aux revendeurs. Nous proposons aussi des solutions de traitement de l'eau et des produits chimiques pour l'industrie.",
-  whatsapp: '22891815726',          // WhatsApp indiqué par East-West Seed (à confirmer)
+  whatsapp: '22891815726',          // numéro de la page Facebook et de East-West Seed
   telephone: '+228 91 81 57 26',
   telephone2: '+228 97 73 91 98',
-  email: 'anteor.togo@gmail.com',   // à confirmer : adresse toujours utilisée ?
+  email: 'christopher.degboevi@anteor-togo.com',   // indiqué sur la page Facebook ANTEOR
   adresse: 'Adidogomé, Lomé (adresse précise à confirmer)',
   bp: '04 BP 530 Lomé, Togo',
   contact: 'Christopher Dégboèvi, directeur général',
   horaires: 'à confirmer',
   youtube: 'https://www.youtube.com/@anteorsasgroupesavana3684',
+  facebook: 'https://www.facebook.com/ANTEOR',
+  linkedin: 'https://www.linkedin.com/in/anteor-groupe-savana-3b22282b3/',
   carte: 'https://www.google.com/maps?q=Adidogom%C3%A9+Lom%C3%A9+Togo&output=embed',
   portfolio: 'https://dekopigold.github.io/portfolio/'
 };
@@ -31,7 +33,7 @@ const GAMMES = [
   { titre: 'Protection des cultures', image: 'img/photos/gamme-insecticides.webp', texte: "Insecticides, herbicides et fongicides, dont des solutions contre la chenille légionnaire d'automne." },
   { titre: 'Nutrition des plantes', image: 'img/photos/gamme-fongicides.webp', texte: 'Engrais et biostimulants, comme SMARTFOIL et BIOSOL / MYCO’SOL, pour nourrir les cultures et les aider à résister aux stress.' },
   { titre: 'Biocontrôle', image: 'img/photos/gamme-biocontrole.webp', texte: "Pièges contre les mouches des fruits et produits d'origine biologique." },
-  { titre: 'Eau et industrie', image: 'img/photos/gamme-herbicides.webp', texte: "Solutions de traitement de l'eau, produits chimiques et équipements pour l'industrie." }
+  { titre: 'Eau et industrie', image: 'img/photos/gamme-herbicides.webp', texte: "Traitement de l'eau, produits chimiques industriels, produits de contrôle non destructif et chaussures de sécurité." }
 ];
 
 const PRODUITS = [

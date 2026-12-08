@@ -24,10 +24,10 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - [ ] WhatsApp : le site utilise le **+228 91 81 57 26** (liste des distributeurs East-West Seed). Le confirmer, ainsi que le +228 97 73 91 98
 - [ ] Adresse précise du nouveau siège à Adidogomé (repère, rue) et position GPS
 - [ ] Contact affiché : Christopher Dégboèvi, directeur général. Faut-il un autre contact commercial ?
-- [ ] L'e-mail anteor.togo@gmail.com est-il toujours utilisé ?
+- [ ] E-mail affiché : christopher.degboevi@anteor-togo.com (page Facebook). Le domaine anteor-togo.com n'affiche plus de site : vérifier que l'e-mail fonctionne
 - [ ] Horaires d'ouverture
-- [ ] Logo propre à ANTEOR (fichier SVG ou PNG) s'il existe. Le site utilise le logo officiel du groupe Savana (baobab dans l'Afrique, vert #00A467), repris de savana-france.com et visible sur la façade du siège : accord du client à obtenir
-- [ ] Photos de l'inauguration et du siège (celles de l'article appartiennent au journal)
+- [ ] Fichier original du logo ANTEOR (SVG ou PNG haute définition). Le logo du site (img/anteor-icone.svg, deux feuilles vertes) est redessiné d'après la photo de profil Facebook en 113 px : à remplacer par l'original. Ancienne note : Le site utilise le logo officiel du groupe Savana (baobab dans l'Afrique, vert #00A467), repris de savana-france.com et visible sur la façade du siège : accord du client à obtenir
+- [ ] Photo aérienne du siège en haut de page : © Flambeau des Démocrates, créditée sur le site. Demander à ANTEOR l'original (souvent commandé par l'entreprise) ou l'autorisation du journal avant la mise en avant officielle
 - [ ] Photos réelles : boutique, équipe, champs d'essai, emballages des produits (les photos actuelles sont des images d'illustration)
 - [ ] Droits d'utilisation des photos d'illustration (banques d'images) à vérifier avant mise en ligne
 - [ ] Liste complète des produits homologués et prix (ou garder « Prix sur demande »)
@@ -41,6 +41,8 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - Flambeau des Démocrates (décembre 2026) : inauguration du siège d'Adidogomé le 2 décembre 2026, entrepôt de 1 420 m², DG Christopher Dégboèvi, activités, groupe présent dans 16 pays
 - East-West Seed, liste des distributeurs : Anteor SAS, WhatsApp +228 91 81 57 26 / +228 97 73 91 98
 - GoAfricaOnline : fiche ANTEOR SAS (ancien site anteor-togo.com, hors ligne)
+- Page Facebook ANTEOR SAS -Groupe Savana (facebook.com/ANTEOR) : téléphone 91 81 57 26, e-mail, activités (dont contrôle non destructif et chaussures de sécurité), logo
+- LinkedIn : ANTEOR GROUPE SAVANA
 - Chaîne YouTube ANTEOR SAS : Groupe Savana (@anteorsasgroupesavana3684) : présentation (engrais, biostimulants, appui technique dans les régions), produits DIVA F1, ANITA F1, PIQUANTE RED F1, JOLY RED, SMARTFOIL, BIOSOL / MYCO'SOL
 - savana-france.com : logo officiel du groupe (img/savana-logo.svg, img/savana-icone.svg)
 
