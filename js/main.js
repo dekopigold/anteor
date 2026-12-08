@@ -139,5 +139,22 @@
     const ouvert = menu.classList.toggle('ouvert');
     burger.setAttribute('aria-expanded', ouvert);
   });
-  $$('.menu a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('ouvert')));
+  $$('.menu a').forEach((a) => a.addEventListener('click', () => { menu.classList.remove('ouvert'); burger.setAttribute('aria-expanded', 'false'); }));
+
+  // Lien du menu souligné selon la section affichée
+  const liens = $$('.menu a[href^="#"]');
+  const sections = liens.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const marquer = (id) => liens.forEach((a) => {
+    const oui = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('actif', oui);
+    a.setAttribute('aria-current', oui ? 'true' : 'false');
+  });
+  if ('IntersectionObserver' in window) {
+    const zone = { rootMargin: '-45% 0px -50% 0px' };
+    const obs = new IntersectionObserver((entrees) => {
+      entrees.forEach((e) => { if (e.isIntersecting) marquer(e.target.id); });
+    }, zone);
+    sections.forEach((s) => obs.observe(s));
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) marquer(''); }, zone).observe($('#accueil'));
+  }
 })();
