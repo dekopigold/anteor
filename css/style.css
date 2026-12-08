@@ -260,6 +260,7 @@ p + p { margin-top: 12px; }
 .cat-compte { margin: 20px 0 16px; font-size: .875rem; color: var(--texte-3); font-variant-numeric: tabular-nums; }
 .grille-cat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .pcat { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r-carte); }
+.pcat__img { display: block; width: calc(100% + 40px); max-width: none; margin: -20px -20px 6px; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r-carte) var(--r-carte) 0 0; background: var(--releve); }
 .pcat__haut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pcat__togo { font-size: .75rem; font-weight: 500; color: var(--vert-lien); background: var(--sur-vert); border-radius: var(--r-petit); padding: 5px 8px; line-height: 1; }
 .pcat h3 { font-size: 1.125rem; }

@@ -48,7 +48,8 @@
   const carte = (p) => {
     const msg = `Bonjour ANTEOR, je suis intéressé(e) par : ${p.nom} (${p.gamme}). Est-il disponible et homologué au Togo ? Quel est le prix ?`;
     return `
-    <article class="pcat">
+    <article class="pcat${p.image ? ' pcat--photo' : ''}">
+      ${p.image ? `<img class="pcat__img" src="${esc(p.image)}" alt="${esc(p.nom)}" width="640" height="400" loading="lazy" decoding="async">` : ''}
       <div class="pcat__haut">
         <span class="etiquette">${esc(p.gamme)}</span>
         ${p.togo ? '<span class="pcat__togo">Déjà présenté au Togo</span>' : ''}
