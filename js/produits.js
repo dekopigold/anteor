@@ -21,7 +21,8 @@
     burger.setAttribute('aria-expanded', ouvert);
   });
 
-  const etat = { gamme: 'Toutes', culture: '', q: '' };
+  const PAR_PAGE = 20;
+  const etat = { gamme: 'Toutes', culture: '', q: '', page: 1 };
   const presentes = GAMMES_CATALOGUE.filter((g) => CATALOGUE.some((p) => p.gamme === g));
 
   // Filtres de gamme (avec le nombre de produits)
@@ -32,16 +33,17 @@
     const b = e.target.closest('.filtre');
     if (!b) return;
     etat.gamme = b.dataset.gamme;
+    etat.page = 1;
     $$('.filtre', zoneGammes).forEach((x) => { x.classList.toggle('actif', x === b); x.setAttribute('aria-pressed', x === b); });
     afficher();
   });
 
   const choixCulture = $('.js-culture');
   choixCulture.innerHTML = '<option value="">Toutes les cultures</option>' + CULTURES.map((c) => `<option>${esc(c)}</option>`).join('');
-  choixCulture.addEventListener('change', () => { etat.culture = choixCulture.value; afficher(); });
+  choixCulture.addEventListener('change', () => { etat.culture = choixCulture.value; etat.page = 1; afficher(); });
 
   const recherche = $('.js-recherche');
-  recherche.addEventListener('input', () => { etat.q = plat(recherche.value.trim()); afficher(); });
+  recherche.addEventListener('input', () => { etat.q = plat(recherche.value.trim()); etat.page = 1; afficher(); });
 
   const carte = (p) => {
     const msg = `Bonjour ANTEOR, je suis intéressé(e) par : ${p.nom} (${p.gamme}). Est-il disponible et homologué au Togo ? Quel est le prix ?`;
@@ -63,19 +65,38 @@
     </article>`;
   };
 
-  const grille = $('.js-catalogue'), compte = $('.js-compte'), vide = $('.js-vide');
+  const grille = $('.js-catalogue'), compte = $('.js-compte'), vide = $('.js-vide'), pages = $('.js-pages');
   function afficher() {
     const liste = CATALOGUE.filter((p) =>
       (etat.gamme === 'Toutes' || p.gamme === etat.gamme) &&
       (!etat.culture || p.cultures.includes(etat.culture)) &&
       (!etat.q || plat([p.nom, p.ma, p.texte, p.gamme, ...p.cultures].join(' ')).includes(etat.q)));
-    grille.innerHTML = liste.map(carte).join('');
-    compte.textContent = `${liste.length} produit${liste.length > 1 ? 's' : ''}`;
+    const total = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
+    etat.page = Math.min(etat.page, total);
+    const debut = (etat.page - 1) * PAR_PAGE;
+    const visibles = liste.slice(debut, debut + PAR_PAGE);
+    grille.innerHTML = visibles.map(carte).join('');
+    compte.textContent = liste.length > PAR_PAGE
+      ? `Produits ${debut + 1} à ${debut + visibles.length} sur ${liste.length}`
+      : `${liste.length} produit${liste.length > 1 ? 's' : ''}`;
+    pages.hidden = total < 2;
+    pages.innerHTML = total < 2 ? '' : `
+      <button type="button" class="btn btn--contour" data-page="${etat.page - 1}"${etat.page === 1 ? ' disabled' : ''}>← Précédent</button>
+      <span class="cat-pages__num">Page ${etat.page} sur ${total}</span>
+      <button type="button" class="btn" data-page="${etat.page + 1}"${etat.page === total ? ' disabled' : ''}>Suivant →</button>`;
     vide.hidden = liste.length > 0;
     if (!liste.length) {
       $('.js-wa-vide').href = wa(`Bonjour ANTEOR, je cherche un produit${etat.culture ? ' pour : ' + etat.culture : ''}${recherche.value ? ' (' + recherche.value + ')' : ''}. Que me conseillez-vous ?`);
     }
   }
+  pages.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-page]');
+    if (!b || b.disabled) return;
+    etat.page = Number(b.dataset.page);
+    afficher();
+    // Revenir en haut de la liste (sous les filtres), pas en haut de la page
+    $('.cat-outils').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // Lien direct vers une gamme ou une culture : produits.html?culture=Maïs
   const params = new URLSearchParams(location.search);
