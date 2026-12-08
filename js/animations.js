@@ -68,6 +68,16 @@
           scrollTrigger: { trigger: img, start: 'top 85%' } });
     });
 
+    // --- Mot du directeur : portrait dévoilé, puis citation
+    gsap.fromTo('.directeur__portrait > *',
+      { clipPath: 'inset(100% 0% 0% 0% round 22px)' },
+      { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.2, ease: 'expo.out',
+        scrollTrigger: { trigger: '#directeur', start: 'top 75%' } });
+    gsap.from('.directeur__citation, .directeur__signature, .directeur__parcours', {
+      autoAlpha: 0, x: 30, stagger: 0.15,
+      scrollTrigger: { trigger: '#directeur', start: 'top 70%' }
+    });
+
     // --- Cartes : apparition en cascade quand elles entrent à l'écran
     const cascade = (selecteur, depart = { y: 40 }) => {
       const cibles = $$(selecteur);

@@ -188,3 +188,27 @@ p + p { margin-top: .8rem; }
 
 /* Animations : masque des lignes du titre pendant l'intro */
 .hero h1 .ligne { padding-bottom: .08em; }
+
+/* Mot du directeur général */
+.section--directeur { background: linear-gradient(180deg, #fff 0%, var(--creme) 100%); }
+.directeur { display: grid; grid-template-columns: 340px 1fr; gap: 3.5rem; align-items: center; }
+.directeur__portrait img, .directeur__initiales { width: 100%; aspect-ratio: 4/5; border-radius: 22px; box-shadow: var(--ombre); display: block; object-fit: cover; }
+.directeur__initiales { position: relative; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(circle at 75% 20%, rgba(168,200,60,.45), transparent 55%), linear-gradient(160deg, #0b5a3a, #00A467); }
+.directeur__initiales::before, .directeur__initiales::after { content: ""; position: absolute; }
+.directeur__initiales::before { width: 46%; height: 46%; right: -6%; top: -6%; background: rgba(255,255,255,.1); border-radius: 12px 70% 12px 12px; }
+.directeur__initiales::after { width: 30%; height: 30%; left: -5%; bottom: -5%; background: rgba(168,200,60,.35); border-radius: 12px 12px 12px 70%; }
+.directeur__initiales span { font-size: clamp(3.5rem, 9vw, 5.5rem); font-weight: 700; color: #fff; letter-spacing: .04em; }
+.directeur__texte > div p { color: var(--texte); margin-bottom: .8rem; }
+.directeur__citation { margin: 1rem 0 1.4rem; padding: 1.4rem 1.6rem; background: #fff; border-left: 5px solid var(--or); border-radius: 0 var(--rayon) var(--rayon) 0; box-shadow: var(--ombre); }
+.directeur__citation p { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.45; color: var(--vert); font-weight: 600; }
+.directeur__citation footer { margin-top: .7rem; font-size: .82rem; color: var(--gris); }
+.directeur__citation cite { font-style: normal; }
+.directeur__citation a { color: var(--vert-2); }
+.directeur__signature strong { display: block; font-size: 1.1rem; color: var(--vert); }
+.directeur__signature span { color: var(--terre); font-size: .92rem; }
+.directeur__parcours { margin-top: .6rem; color: var(--gris); font-size: .95rem; }
+@media (max-width: 820px) {
+  .directeur { grid-template-columns: 1fr; gap: 1.8rem; }
+  .directeur__portrait { max-width: 260px; }
+}

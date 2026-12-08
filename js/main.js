@@ -27,6 +27,20 @@
     a.rel = 'noopener';
   });
 
+  // Mot du directeur
+  const dg = DIRECTEUR;
+  $('.js-dg-portrait').innerHTML = dg.photo
+    ? `<img src="${esc(dg.photo)}" alt="${esc(dg.nom)}, ${esc(dg.titre)}" width="420" height="520" loading="lazy">`
+    : `<div class="directeur__initiales" role="img" aria-label="${esc(dg.nom)}"><span>${esc(dg.initiales)}</span></div>`;
+  $('.js-dg-message').innerHTML = dg.message ? dg.message.split('\n').filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('') : '';
+  $('.js-dg-citation').textContent = `« ${dg.citation} »`;
+  $('.js-dg-contexte').textContent = dg.contexte;
+  $('.js-dg-lien').textContent = dg.source;
+  $('.js-dg-lien').href = dg.lien;
+  $('.js-dg-nom').textContent = dg.nom;
+  $('.js-dg-titre').textContent = dg.titre;
+  $('.js-dg-parcours').textContent = dg.parcours;
+
   // Gammes
   $('.js-gammes').innerHTML = GAMMES.map((g) =>
     `<article class="carte-gamme"><img src="${g.image}" alt="" width="600" height="450" loading="lazy"><div class="carte-gamme__corps"><h3>${esc(g.titre)}</h3><p>${esc(g.texte)}</p></div></article>`).join('');

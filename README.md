@@ -9,6 +9,7 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 | Téléphone, WhatsApp, e-mail, adresse, horaires | `js/data.js` → `SITE` |
 | Ajouter / retirer un produit, mettre un prix | `js/data.js` → `PRODUITS` (`prix: '10 000 F'`) |
 | Gammes (insecticides, herbicides…) | `js/data.js` → `GAMMES` |
+| Mot du directeur (photo, message, citation) | `js/data.js` → `DIRECTEUR` : `photo: 'img/directeur.webp'`, `message` (un paragraphe par ligne) |
 | Actualités | `js/data.js` → `ACTUALITES` |
 | Vidéos YouTube affichées | `js/data.js` → `VIDEOS` (identifiant de la vidéo, titre, durée) |
 | Questions fréquentes | `js/data.js` → `FAQ` (et le bloc FAQPage dans `index.html`) |
@@ -35,6 +36,9 @@ Site vitrine d'ANTEOR, distributeur des produits SAVANA au Togo depuis 2008 (pro
 - [ ] Liens Facebook / TikTok / LinkedIn
 - [ ] Logo : la chaîne YouTube utilise un ancien logo « Groupe Savana » (deux feuilles vertes). Le site garde le baobab, logo actuel du groupe visible sur le siège. Confirmer lequel utiliser
 - [ ] Confirmer « présent dans 16 pays » pour le groupe Savana
+
+- [ ] Photo portrait du directeur général Christopher Dégboèvi (format vertical, bonne lumière) : en attendant, ses initiales s'affichent
+- [ ] Mot du directeur : texte rédigé ou validé par lui. En attendant, le site affiche sa phrase publique de l'inauguration, avec la source
 
 ## Sources utilisées (décembre 2026)
 

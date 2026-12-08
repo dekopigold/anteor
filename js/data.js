@@ -28,6 +28,23 @@ const SITE = {
   portfolio: 'https://dekopigold.github.io/portfolio/'
 };
 
+// Mot du directeur général.
+// photo : mettre le chemin du portrait (ex. 'img/directeur.webp') quand il sera fourni.
+// message : à remplacer par le texte validé par le directeur. En attendant, le site
+// affiche sa déclaration publique lors de l'inauguration, avec sa source.
+const DIRECTEUR = {
+  nom: 'Christopher Dégboèvi',
+  titre: 'Directeur général d’ANTEOR SAS',
+  photo: '',
+  initiales: 'CD',
+  parcours: "Ingénieur agroéconomiste, il était directeur commercial d'ANTEOR Togo avant d'en prendre la direction générale.",
+  message: '',
+  citation: 'Nous sommes une grande entreprise, à la dimension des grandes entreprises au niveau du Togo.',
+  contexte: 'Inauguration du siège d’Adidogomé, 2 décembre 2026',
+  source: 'Flambeau des Démocrates',
+  lien: 'https://flambeaudesdemocrates.com/articles/togo-un-nouveau-siege-pour-rapprocher-anteor-des-producteurs/'
+};
+
 const GAMMES = [
   { titre: 'Semences', image: 'img/photos/gamme-semences.webp', texte: 'Maïs hybride SEMAX5 et semences maraîchères East-West Seed : tomates DIVA F1 et ANITA F1, piment PIQUANTE RED F1, betterave JOLY RED.' },
   { titre: 'Protection des cultures', image: 'img/photos/gamme-insecticides.webp', texte: "Insecticides, herbicides et fongicides, dont des solutions contre la chenille légionnaire d'automne." },
