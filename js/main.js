@@ -1,0 +1,83 @@
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const wa = (msg) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Textes de base
+  $('.js-depuis').textContent = SITE.badge;
+  $('.js-slogan').textContent = SITE.slogan;
+  $('.js-accroche').textContent = SITE.accroche;
+  $('.js-adresse').textContent = `${SITE.adresse}, Lomé`;
+  $('.js-bp').textContent = SITE.bp;
+  $('.js-tel').textContent = SITE.telephone;
+  $('.js-tel').href = 'tel:' + SITE.telephone.replace(/\s/g, '');
+  $('.js-email').textContent = SITE.email;
+  $('.js-email').href = 'mailto:' + SITE.email;
+  $('.js-contact').textContent = SITE.contact;
+  $('.js-horaires').textContent = SITE.horaires;
+  $('.js-carte').src = SITE.carte;
+  $('.js-portfolio').href = SITE.portfolio;
+  $('.js-annee').textContent = new Date().getFullYear();
+  $$('.js-wa').forEach((a) => {
+    a.href = wa('Bonjour ANTEOR, je souhaite des informations sur vos produits.');
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // Gammes
+  $('.js-gammes').innerHTML = GAMMES.map((g) =>
+    `<article class="carte-gamme"><img src="${g.image}" alt="" width="600" height="450" loading="lazy"><div class="carte-gamme__corps"><h3>${esc(g.titre)}</h3><p>${esc(g.texte)}</p></div></article>`).join('');
+
+  // Produits + filtres
+  const types = ['Tous', ...new Set(PRODUITS.map((p) => p.type))];
+  const filtres = $('.js-filtres');
+  filtres.innerHTML = types.map((t, i) => `<button class="filtre${i ? '' : ' actif'}" data-type="${esc(t)}">${esc(t)}</button>`).join('');
+  const afficher = (type) => {
+    const liste = type === 'Tous' ? PRODUITS : PRODUITS.filter((p) => p.type === type);
+    $('.js-produits').innerHTML = liste.map((p) => `
+      <article class="produit">
+        <img class="produit__img" src="${p.image}" alt="${esc(p.nom)}" width="736" height="460" loading="lazy">
+        <div class="produit__corps">
+        <span class="produit__type">${esc(p.type)}</span>
+        <h3>${esc(p.nom)}</h3>
+        <p>${esc(p.texte)}</p>
+        <div class="produit__bas">
+          <span class="prix">${esc(p.prix)}</span>
+          <a class="btn btn--petit" target="_blank" rel="noopener" href="${wa(`Bonjour ANTEOR, je suis intéressé(e) par : ${p.nom}. Pouvez-vous m'envoyer le prix et la disponibilité ?`)}">Commander</a>
+        </div>
+        </div>
+      </article>`).join('');
+  };
+  filtres.addEventListener('click', (e) => {
+    const b = e.target.closest('.filtre');
+    if (!b) return;
+    $$('.filtre', filtres).forEach((x) => x.classList.toggle('actif', x === b));
+    afficher(b.dataset.type);
+  });
+  afficher('Tous');
+
+  // Actualités
+  $('.js-actus').innerHTML = ACTUALITES.map((a) =>
+    `<article class="actu"><time>${esc(a.date)}</time><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p></article>`).join('');
+
+  // FAQ
+  $('.js-faq').innerHTML = FAQ.map((f) =>
+    `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.r)}</p></details>`).join('');
+
+  // Formulaire -> WhatsApp
+  $('.js-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const msg = `Bonjour ANTEOR,\nNom : ${d.get('nom')}\nBesoin : ${d.get('besoin')}\nVille : ${d.get('ville') || '-'}\n${d.get('message') || ''}`;
+    window.open(wa(msg), '_blank', 'noopener');
+  });
+
+  // Menu mobile
+  const burger = $('.burger'), menu = $('.menu');
+  burger.addEventListener('click', () => {
+    const ouvert = menu.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded', ouvert);
+  });
+  $$('.menu a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('ouvert')));
+})();
