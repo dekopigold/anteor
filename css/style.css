@@ -239,9 +239,44 @@ p + p { margin-top: 12px; }
 /* Titre du haut de page pendant l'intro */
 .hero h1 .ligne { padding-bottom: .08em; }
 
+/* Page produits (produits.html) */
+.cat-tete { background: var(--vert); color: #fff; padding: 136px 0 56px; }
+.cat-tete__fil { font-size: .875rem; color: rgba(255,255,255,.66); margin-bottom: 16px; }
+.cat-tete__fil a { color: #fff; text-decoration-color: rgba(255,255,255,.45); }
+.cat-tete h1 { font-size: clamp(2.375rem, 4.6vw, 3.5rem); line-height: 1.04; letter-spacing: -.025em; margin-bottom: 16px; }
+.cat-tete__texte { font-size: 1.0625rem; color: rgba(255,255,255,.8); max-width: 40rem; }
+.cat-tete__actions { margin-top: 28px; }
+.cat-tete__actions .btn { text-align: center; line-height: 1.25; }
+.avis { margin-top: 28px; max-width: 46rem; padding: 16px 20px; border-radius: var(--r); background: #fff6dc; color: #4a3a0a; border-left: 4px solid #d9a21b; }
+.avis strong { display: block; font-size: .9375rem; margin-bottom: 4px; }
+.avis p { font-size: .9375rem; line-height: 1.55; }
+.cat { padding-top: 40px; }
+.cat-outils { display: grid; grid-template-columns: 1fr 260px; gap: 12px; margin-bottom: 16px; }
+.cat-outils input, .cat-outils select { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--trait); border-radius: var(--r); background: var(--carte); font: 400 1rem var(--sans); color: var(--texte); }
+.cat-outils select { appearance: none; padding-right: 40px; cursor: pointer;
+  background: var(--carte) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a554d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.cat-outils input:focus, .cat-outils select:focus { outline: 2px solid var(--vert-lien); outline-offset: 1px; }
+.cat-gammes { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-compte { margin: 20px 0 16px; font-size: .875rem; color: var(--texte-3); font-variant-numeric: tabular-nums; }
+.grille-cat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pcat { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--r-carte); }
+.pcat__haut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pcat__togo { font-size: .75rem; font-weight: 500; color: var(--vert-lien); background: var(--sur-vert); border-radius: var(--r-petit); padding: 5px 8px; line-height: 1; }
+.pcat h3 { font-size: 1.125rem; }
+.pcat__ma { font-size: .875rem; color: var(--texte); }
+.pcat__ma span { display: block; font-size: .75rem; color: var(--texte-3); }
+.pcat__texte { font-size: .9375rem; color: var(--texte-2); flex: 1; }
+.pcat__cultures { font-size: .8125rem; color: var(--texte-3); }
+.pcat__homol { font-size: .8125rem; font-weight: 500; }
+.pcat__wa { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 6px; border-radius: var(--r); border: 1px solid var(--vert); color: var(--vert); font-weight: 500; font-size: .9375rem; text-decoration: none; transition: background-color .16s var(--ease), color .16s var(--ease); }
+.pcat__wa:hover { background: var(--vert); color: #fff; }
+.cat-vide { padding: 32px 0; color: var(--texte-2); }
+.cat-vide a { color: var(--vert-lien); }
+.produits__tout { margin-top: 24px; }
+
 /* Tablette */
 @media (max-width: 980px) {
-  .grille-produits { grid-template-columns: repeat(2, 1fr); }
+  .grille-produits, .grille-cat { grid-template-columns: repeat(2, 1fr); }
   .grille-videos { grid-template-columns: repeat(2, 1fr); }
   .directeur, .faq-grille { gap: 48px; grid-template-columns: 300px 1fr; }
 }
@@ -278,7 +313,12 @@ p + p { margin-top: 12px; }
   .hero__actions .btn { flex: 1 1 auto; }
 }
 @media (max-width: 560px) {
-  .grille-produits, .grille-videos { grid-template-columns: 1fr; }
+  .grille-produits, .grille-videos, .grille-cat { grid-template-columns: 1fr; }
+  .cat-tete { padding: 120px 0 40px; }
+  .cat-outils { grid-template-columns: 1fr; }
+  .cat-gammes { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
+  .cat-gammes::-webkit-scrollbar { display: none; }
+  .cat-gammes .filtre { flex: none; }
   .grille-cartes { grid-template-columns: 1fr; }
   .carte-gamme, .carte-gamme:first-child { grid-column: span 1; }
   .fiche > div, .coord > div { grid-template-columns: 1fr; gap: 2px; }
