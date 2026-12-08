@@ -200,6 +200,9 @@ p + p { margin-top: 12px; }
 .pied a { color: #fff; }
 .pied__savana { display: flex; align-items: center; gap: 12px; }
 .pied__savana img { height: 24px; width: auto; }
+.pied__dekopi { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.pied__dekopi img { display: block; width: 20px; height: 20px; }
+.pied__dekopi:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* WhatsApp flottant */
 .wa-flottant { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 60; transition: transform .12s var(--ease); }

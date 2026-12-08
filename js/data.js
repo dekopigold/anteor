@@ -25,7 +25,7 @@ const SITE = {
   facebook: 'https://www.facebook.com/ANTEOR',
   linkedin: 'https://www.linkedin.com/in/anteor-groupe-savana-3b22282b3/',
   carte: 'https://www.google.com/maps?q=Adidogom%C3%A9+Lom%C3%A9+Togo&output=embed',
-  portfolio: 'https://dekopigold.github.io/portfolio/'
+  portfolio: 'https://produits.pierredegboevi.com'
 };
 
 // Mot du directeur général.
