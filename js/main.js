@@ -233,4 +233,33 @@
     montrer(0);
     majPause();
   }
+
+  // Titre du haut de page : une lumière vert anis suit la souris sur les lettres.
+  // Souris seulement ; rien sur écran tactile ni si le visiteur demande moins d'animations.
+  const titre = $('.hero__titre');
+  if (titre && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    let lueur = null, image = 0, px = 0, py = 0;
+    const placer = () => {
+      image = 0;
+      const r = lueur.getBoundingClientRect();
+      lueur.style.setProperty('--lx', `${px - r.left}px`);
+      lueur.style.setProperty('--ly', `${py - r.top}px`);
+    };
+    titre.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const h1 = $('h1', titre);
+      if (h1.querySelector('.ligne')) return; // l'entrée du titre (lignes masquées) n'est pas finie
+      if (!lueur) {
+        lueur = document.createElement('div');
+        lueur.className = 'hero__lueur';
+        lueur.setAttribute('aria-hidden', 'true');
+        lueur.innerHTML = h1.innerHTML;
+        titre.appendChild(lueur);
+      }
+      px = e.clientX; py = e.clientY;
+      titre.classList.add('allume');
+      if (!image) image = requestAnimationFrame(placer);
+    });
+    titre.addEventListener('pointerleave', () => titre.classList.remove('allume'));
+  }
 })();
