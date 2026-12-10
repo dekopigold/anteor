@@ -103,8 +103,7 @@ p + p { margin-top: 12px; }
   font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sur-vert-2); }
 .hero__surtitre span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 14px; border-radius: 50%; background: var(--savana); vertical-align: middle; transform: translateY(-1px); }
 .hero h1 { max-width: 15em; font-size: clamp(2.375rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.028em; text-wrap: balance; margin-bottom: 28px; }
-.hero__texte { max-width: 38rem; font-size: 1.125rem; line-height: 1.65; color: rgba(255,255,255,.76); text-wrap: pretty; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
 
 .hero__photo { width: 100%; max-width: 980px; margin: clamp(48px, 6vw, 72px) 0 0; }
 .hero__cadre { position: relative; aspect-ratio: 870 / 485; overflow: hidden;
@@ -141,6 +140,29 @@ p + p { margin-top: 12px; }
 .hero .btn--clair:hover { color: var(--anis); border-color: var(--anis); background: rgba(168,200,60,.08); }
 .hero__chiffres strong { color: var(--anis); font-variant-numeric: lining-nums tabular-nums; }
 .js-compte { display: inline-block; }
+
+/* Carrousel de présentation sous la photo */
+.defile { width: 100%; max-width: 44rem; margin-top: clamp(32px, 4vw, 44px); }
+.defile__diapos { display: grid; }
+.defile__diapo { grid-area: 1 / 1; margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.4; letter-spacing: -.01em; color: rgba(255,255,255,.9); text-wrap: balance;
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s .8s; }
+.defile__diapo.actif { opacity: 1; visibility: visible; transform: none; transition: opacity .8s var(--ease) .15s, transform .8s var(--ease) .15s, visibility 0s; }
+.defile__commandes { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+.defile__points { display: flex; gap: 2px; }
+.defile__point { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.defile__point::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.3); transition: width .4s var(--ease), background-color .3s var(--ease); }
+.defile__point:hover::before { background: rgba(255,255,255,.6); }
+.defile__point[aria-current="true"]::before { width: 24px; background: var(--anis); }
+.defile__pause { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: none; color: rgba(255,255,255,.8); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
+.defile__pause:hover { border-color: var(--anis); color: var(--anis); }
+.defile__pause svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.defile__ico-lecture { display: none; fill: currentColor; }
+.en-pause .defile__ico-pause { display: none; }
+.en-pause .defile__ico-lecture { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .defile__diapo, .defile__diapo.actif, .defile__point::before { transition: none; transform: none; }
+  .defile__pause { display: none; }
+}
 
 /* À propos */
 .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -358,7 +380,7 @@ p + p { margin-top: 12px; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__surtitre { margin-bottom: 20px; letter-spacing: .12em; }
   .hero__surtitre span:first-child, .hero__surtitre span:nth-child(2)::before { display: none; }
-  .hero__texte { font-size: 1.0625rem; }
+  .defile__diapo { font-size: 1.1875rem; }
   .hero__photo { width: calc(100% + 40px); max-width: none; margin-top: 40px; }
   .hero__photo figcaption { padding: 0 20px; }
   .hero__chiffres { grid-template-columns: 1fr; padding-top: 8px; text-align: left; }

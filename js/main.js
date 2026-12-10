@@ -9,7 +9,6 @@
   const slogan = $('.js-slogan');
   const coupe = SITE.slogan.lastIndexOf(' ');
   slogan.innerHTML = `${esc(SITE.slogan.slice(0, coupe + 1))}<span class="souligne">${esc(SITE.slogan.slice(coupe + 1))}</span>`;
-  $('.js-accroche').textContent = SITE.accroche;
   $('.js-adresse').textContent = SITE.adresse;
   $('.js-bp').textContent = SITE.bp;
   $('.js-tel').textContent = SITE.telephone;
@@ -193,5 +192,45 @@
       });
     }, { threshold: 0.4 });
     obs.observe($('.hero__chiffres'));
+  }
+
+  // Carrousel de présentation sous la photo : fondu lent, points, pause.
+  // Mouvement réduit : pas de défilement automatique, les points restent.
+  const defile = $('.js-defile');
+  if (defile) {
+    const diapos = SITE.accroche;
+    const zone = $('.js-diapos', defile);
+    const points = $('.js-points', defile);
+    const pause = $('.js-pause', defile);
+    zone.innerHTML = diapos.map((t, i) => `<p class="defile__diapo" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${diapos.length}">${esc(t)}</p>`).join('');
+    points.innerHTML = diapos.map((_, i) => `<button type="button" class="defile__point" aria-label="Afficher le message ${i + 1}"></button>`).join('');
+    const lesDiapos = $$('.defile__diapo', zone);
+    const lesPoints = $$('.defile__point', points);
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let actuel = 0, minuteur = 0, enPause = calme, survol = false;
+    const montrer = (n) => {
+      actuel = (n + diapos.length) % diapos.length;
+      lesDiapos.forEach((d, i) => { d.classList.toggle('actif', i === actuel); d.setAttribute('aria-hidden', i !== actuel); });
+      lesPoints.forEach((b, i) => b.setAttribute('aria-current', i === actuel ? 'true' : 'false'));
+    };
+    const relancer = () => {
+      clearInterval(minuteur);
+      zone.setAttribute('aria-live', enPause ? 'polite' : 'off'); // pas d'annonce à chaque changement automatique
+      if (!enPause && !survol) minuteur = setInterval(() => montrer(actuel + 1), 6000);
+    };
+    const majPause = () => {
+      defile.classList.toggle('en-pause', enPause);
+      pause.setAttribute('aria-label', enPause ? 'Relancer le défilement' : 'Mettre en pause le défilement');
+      relancer();
+    };
+    lesPoints.forEach((b, i) => b.addEventListener('click', () => { montrer(i); relancer(); }));
+    pause.addEventListener('click', () => { enPause = !enPause; majPause(); });
+    defile.addEventListener('mouseenter', () => { survol = true; relancer(); });
+    defile.addEventListener('mouseleave', () => { survol = false; relancer(); });
+    defile.addEventListener('focusin', () => { survol = true; relancer(); });
+    defile.addEventListener('focusout', (e) => { if (!defile.contains(e.relatedTarget)) { survol = false; relancer(); } });
+    document.addEventListener('visibilitychange', () => { survol = document.hidden; relancer(); });
+    montrer(0);
+    majPause();
   }
 })();

@@ -10,8 +10,13 @@ const SITE = {
   depuis: 2008,
   formeJuridique: 'SAS',
   slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
-  accroche:
-    "Filiale du groupe Savana, ANTEOR SAS approvisionne depuis 2008 en intrants les agriculteurs, les coopératives et les revendeurs togolais. Nous vendons aussi à l'industrie des produits chimiques et des solutions de traitement de l'eau.",
+  // Carrousel sous la photo du haut de page : un message par diapositive.
+  // Les deux premiers forment l'ancienne accroche ; le troisième reprend la section « À propos ».
+  accroche: [
+    'Filiale du groupe Savana, ANTEOR SAS approvisionne depuis 2008 en intrants les agriculteurs, les coopératives et les revendeurs togolais.',
+    "Nous vendons aussi à l'industrie des produits chimiques et des solutions de traitement de l'eau.",
+    'Nos techniciens suivent les producteurs dans les différentes régions du pays et les conseillent sur le choix des produits et leur emploi.',
+  ],
   whatsapp: '22891815726',          // numéro de la page Facebook et de East-West Seed
   telephone: '+228 91 81 57 26',
   telephone2: '+228 97 73 91 98',
