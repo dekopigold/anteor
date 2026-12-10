@@ -59,6 +59,8 @@ html.ap-souris .ap-incline.ap-incline { transform: perspective(900px) rotateX(va
   pointer-events: none; z-index: 9999; opacity: 0; transition: opacity .2s, width .2s ease-out, height .2s ease-out, margin .2s ease-out, background-color .2s; }
 .ap-curseur.ap-vu { opacity: .9; }
 .ap-curseur.ap-lien { width: 52px; height: 52px; margin: -26px 0 0 -26px; background: var(--ap-halo); }
+.ap-curseur.ap-sombre { border-color: var(--ap-accent-sombre, #fff); }
+.ap-curseur.ap-sombre.ap-lien { background: var(--ap-halo-sombre, rgba(255, 255, 255, .1)); }
 
 /* 10. Bouton « haut de page » (au-dessus du bouton WhatsApp flottant, placé par le script) */
 .ap-haut { position: fixed; right: 20px; bottom: 16px; z-index: 55; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;

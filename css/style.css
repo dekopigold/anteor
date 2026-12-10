@@ -20,6 +20,7 @@
   --vert-lien: #0b6b45;     /* vert lisible sur fond clair */
   --sur-vert: #e9f2ec;
   --sur-vert-2: #a9d3bd;
+  --anis: #a8c83c;           /* vert anis de la feuille du logo, accent sur fond vert seulement */
   --r-petit: 6px;
   --r: 8px;
   --r-carte: 12px;
@@ -125,7 +126,20 @@ p + p { margin-top: 12px; }
 .hero__chiffres li { display: grid; gap: 6px; padding: 0 24px; }
 .hero__chiffres li + li { border-left: 1px solid rgba(255,255,255,.14); }
 .hero__chiffres strong { font-family: var(--serif); font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
-.hero__chiffres span { font-size: .875rem; line-height: 1.45; color: rgba(255,255,255,.62); }
+.hero__chiffres li > span { font-size: .875rem; line-height: 1.45; color: rgba(255,255,255,.62); }
+
+/* Accent vert anis (feuille du logo), avec parcimonie : surtitre, « Togo », bouton clair, chiffres */
+.hero__surtitre { color: var(--anis); }
+.hero__surtitre span + span::before { background: var(--anis); }
+.hero h1 .souligne { background: linear-gradient(var(--anis), var(--anis)) no-repeat 0 92% / 100% .07em; padding-bottom: .04em; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .souligne { animation: souligne 1s var(--ease) .9s both; }
+  @keyframes souligne { from { background-size: 0 .07em; } }
+}
+.hero .btn--clair { border-color: rgba(168,200,60,.5); }
+.hero .btn--clair:hover { color: var(--anis); border-color: var(--anis); background: rgba(168,200,60,.08); }
+.hero__chiffres strong { color: var(--anis); font-variant-numeric: lining-nums tabular-nums; }
+.js-compte { display: inline-block; }
 
 /* À propos */
 .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -365,5 +379,5 @@ p + p { margin-top: 12px; }
 }
 
 /* Animations (css/animations-pme.css) : couleurs d'ANTEOR */
-:root { --ap-accent: #0b6b45; --ap-fond: #0e4a33; --ap-halo: rgba(11, 107, 69, .10); }
+:root { --ap-accent-sombre: #a8c83c; --ap-halo-sombre: rgba(168, 200, 60, .14); --ap-accent: #0b6b45; --ap-fond: #0e4a33; --ap-halo: rgba(11, 107, 69, .10); }
 .menu .ap-deroule-btn { color: var(--texte-2); }

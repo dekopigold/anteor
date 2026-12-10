@@ -234,6 +234,7 @@
       if (!anneau.classList.contains('ap-vu')) { ax = e.clientX; ay = e.clientY; anneau.classList.add('ap-vu'); }
       cx = e.clientX; cy = e.clientY;
       anneau.classList.toggle('ap-lien', !!e.target.closest('a, button, summary, label, select, [role=button], [role=tab]'));
+      anneau.classList.toggle('ap-sombre', !!e.target.closest('[data-ap-sombre]')); /* fond foncé : anneau plus clair */
       if (!boucle) boucle = requestAnimationFrame(suivre);
     }, { passive: true });
     racine.addEventListener('pointerleave', function () { anneau.classList.remove('ap-vu'); });

@@ -5,7 +5,10 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Textes de base
-  $('.js-slogan').textContent = SITE.slogan;
+  // Slogan : le dernier mot (« Togo ») est souligné en vert anis
+  const slogan = $('.js-slogan');
+  const coupe = SITE.slogan.lastIndexOf(' ');
+  slogan.innerHTML = `${esc(SITE.slogan.slice(0, coupe + 1))}<span class="souligne">${esc(SITE.slogan.slice(coupe + 1))}</span>`;
   $('.js-accroche').textContent = SITE.accroche;
   $('.js-adresse').textContent = SITE.adresse;
   $('.js-bp').textContent = SITE.bp;
@@ -156,5 +159,39 @@
     }, zone);
     sections.forEach((s) => obs.observe(s));
     new IntersectionObserver(([e]) => { if (e.isIntersecting) marquer(''); }, zone).observe($('#accueil'));
+  }
+
+  // Chiffres du haut de page : compteur qui monte une seule fois quand la ligne entre à l'écran.
+  // Le texte final est déjà dans le HTML (visible sans JavaScript et avec mouvement réduit).
+  const comptes = $$('.js-compte');
+  if (comptes.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const milliers = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); // 1420 -> 1 420
+    // Tous les chiffres passent à leur valeur de départ en même temps, puis montent l'un après l'autre
+    const preparer = (el) => {
+      const texte = el.textContent;
+      const fin = parseInt(texte.replace(/\D/g, ''), 10);
+      const debut = parseInt(el.dataset.debut || '0', 10);
+      const format = el.dataset.debut ? String : milliers; // une année s'écrit sans espace
+      el.style.minWidth = el.getBoundingClientRect().width + 'px'; // largeur fixe : rien ne bouge autour
+      el.textContent = format(debut);
+      return () => {
+        const duree = 1600, t0 = performance.now();
+        const pas = (t) => {
+          const p = Math.min((t - t0) / duree, 1);
+          const e = 1 - Math.pow(1 - p, 4);
+          el.textContent = p < 1 ? format(Math.round(debut + (fin - debut) * e)) : texte;
+          if (p < 1) requestAnimationFrame(pas); else el.style.minWidth = '';
+        };
+        requestAnimationFrame(pas);
+      };
+    };
+    const obs = new IntersectionObserver((entrees) => {
+      entrees.forEach((en) => {
+        if (!en.isIntersecting) return;
+        obs.unobserve(en.target);
+        $$('.js-compte', en.target).map(preparer).forEach((lancer, i) => setTimeout(lancer, i * 120));
+      });
+    }, { threshold: 0.4 });
+    obs.observe($('.hero__chiffres'));
   }
 })();

@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
-  <link rel="stylesheet" href="css/animations-pme.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/animations-pme.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=21">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"LocalBusiness","name":"ANTEOR SAS","description":"Filiale du groupe Savana au Togo : semences, protection des cultures, nutrition des plantes, traitement de l'eau.","telephone":"+22891815726","email":"christopher.degboevi@anteor-togo.com","foundingDate":"2008","logo":"https://dekopigold.github.io/anteor/img/anteor-icone.svg","image":"https://dekopigold.github.io/anteor/img/apercu-partage.jpg",
@@ -75,7 +75,7 @@
   </header>
 
   <main>
-    <section id="accueil" class="hero">
+    <section id="accueil" class="hero" data-ap-sombre>
       <div class="conteneur hero__in">
         <p class="hero__surtitre"><span>ANTEOR SAS</span><span>Groupe Savana</span><span>Lomé, depuis 2008</span></p>
         <h1 class="js-slogan"></h1>
@@ -91,9 +91,9 @@
           <figcaption>Nouveau siège d'ANTEOR à Adidogomé, inauguré le 2 décembre 2026. Photo : © Flambeau des Démocrates · <a href="#actualites">Lire l'actualité</a></figcaption>
         </figure>
         <ul class="hero__chiffres">
-          <li><strong>2008</strong><span>au Togo, filiale du groupe Savana</span></li>
-          <li><strong>16 pays</strong><span>africains où le groupe est présent</span></li>
-          <li><strong>1 420 m²</strong><span>d'entrepôt au siège d'Adidogomé</span></li>
+          <li><strong><span class="js-compte" data-debut="1990">2008</span></strong><span>au Togo, filiale du groupe Savana</span></li>
+          <li><strong><span class="js-compte">16</span> pays</strong><span>africains où le groupe est présent</span></li>
+          <li><strong><span class="js-compte">1 420</span> m²</strong><span>d'entrepôt au siège d'Adidogomé</span></li>
         </ul>
       </div>
     </section>
@@ -192,7 +192,7 @@
       </div>
     </section>
 
-    <section id="contact" class="section contact">
+    <section id="contact" class="section contact" data-ap-sombre>
       <div class="conteneur deux-col">
         <div>
           <h2>Nous contacter</h2>
@@ -218,7 +218,7 @@
     </section>
   </main>
 
-  <footer class="pied">
+  <footer class="pied" data-ap-sombre>
     <div class="conteneur pied__in">
       <p>© <span class="js-annee"></span> ANTEOR SAS, Lomé</p>
       <p class="pied__savana"><img src="img/savana-logo-blanc.svg" alt="Savana" width="120" height="24"> Membre du groupe Savana</p>
@@ -231,11 +231,11 @@
   </a>
 
   <script src="js/data.js?v=12"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=14"></script>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/SplitText.min.js"></script>
   <script src="js/animations.js?v=13"></script>
-  <script src="js/animations-pme.js?v=1" data-cartes=".carte-gamme, .produit, .pcat, .actu" data-boutons=".btn, .wa-flottant" data-entete=".entete" data-wa=".wa-flottant" data-bureau="(min-width: 821px)" data-sans="apparition collant doux appui"></script>
+  <script src="js/animations-pme.js?v=2" data-cartes=".carte-gamme, .produit, .pcat, .actu" data-boutons=".btn, .wa-flottant" data-entete=".entete" data-wa=".wa-flottant" data-bureau="(min-width: 821px)" data-sans="apparition collant doux appui"></script>
 </body>
 </html>
