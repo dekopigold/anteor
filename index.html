@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/animations-pme.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=19">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"LocalBusiness","name":"ANTEOR SAS","description":"Filiale du groupe Savana au Togo : semences, protection des cultures, nutrition des plantes, traitement de l'eau.","telephone":"+22891815726","email":"christopher.degboevi@anteor-togo.com","foundingDate":"2008","logo":"https://dekopigold.github.io/anteor/img/anteor-icone.svg","image":"https://dekopigold.github.io/anteor/img/apercu-partage.jpg",
@@ -53,7 +54,18 @@
         <a href="#apropos">À propos</a>
         <a href="#directeur">Direction</a>
         <a href="#gammes">Activités</a>
-        <a href="produits.html">Produits</a>
+        <div class="ap-deroule">
+          <a href="produits.html">Produits</a>
+          <button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-gammes" aria-label="Gammes de produits"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <ul class="ap-deroule-menu" id="menu-gammes">
+            <li><a href="produits.html?gamme=Insecticides">Insecticides</a></li>
+            <li><a href="produits.html?gamme=Herbicides">Herbicides</a></li>
+            <li><a href="produits.html?gamme=Fongicides">Fongicides</a></li>
+            <li><a href="produits.html?gamme=Nutrition%20et%20biostimulants">Nutrition et biostimulants</a></li>
+            <li><a href="produits.html?gamme=Semences">Semences</a></li>
+            <li><a href="produits.html?gamme=Biocontr%C3%B4le">Biocontrôle</a></li>
+          </ul>
+        </div>
         <a href="#videos">Vidéos</a>
         <a href="#actualites">Actualités</a>
         <a href="#contact">Contact</a>
@@ -218,5 +230,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/SplitText.min.js"></script>
   <script src="js/animations.js?v=13"></script>
+  <script src="js/animations-pme.js?v=1" data-cartes=".carte-gamme, .produit, .pcat, .actu" data-boutons=".btn, .wa-flottant" data-entete=".entete" data-wa=".wa-flottant" data-bureau="(min-width: 821px)" data-sans="apparition collant doux appui"></script>
 </body>
 </html>

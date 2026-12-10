@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/animations-pme.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body class="page-produits">
   <header class="entete">
@@ -32,7 +33,18 @@
       <nav class="menu">
         <a href="index.html#apropos">À propos</a>
         <a href="index.html#gammes">Activités</a>
-        <a href="produits.html" class="actif" aria-current="page">Produits</a>
+        <div class="ap-deroule">
+          <a href="produits.html" class="actif" aria-current="page">Produits</a>
+          <button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-gammes" aria-label="Gammes de produits"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <ul class="ap-deroule-menu" id="menu-gammes">
+            <li><a href="produits.html?gamme=Insecticides">Insecticides</a></li>
+            <li><a href="produits.html?gamme=Herbicides">Herbicides</a></li>
+            <li><a href="produits.html?gamme=Fongicides">Fongicides</a></li>
+            <li><a href="produits.html?gamme=Nutrition%20et%20biostimulants">Nutrition et biostimulants</a></li>
+            <li><a href="produits.html?gamme=Semences">Semences</a></li>
+            <li><a href="produits.html?gamme=Biocontr%C3%B4le">Biocontrôle</a></li>
+          </ul>
+        </div>
         <a href="index.html#videos">Vidéos</a>
         <a href="index.html#actualites">Actualités</a>
         <a href="index.html#contact">Contact</a>
@@ -97,5 +109,6 @@
   <script src="js/data.js?v=12"></script>
   <script src="js/catalogue.js?v=2"></script>
   <script src="js/produits.js?v=3"></script>
+  <script src="js/animations-pme.js?v=1" data-cartes=".carte-gamme, .produit, .pcat, .actu" data-boutons=".btn, .wa-flottant" data-entete=".entete" data-wa=".wa-flottant" data-bureau="(min-width: 821px)" data-sans="apparition collant doux appui"></script>
 </body>
 </html>
