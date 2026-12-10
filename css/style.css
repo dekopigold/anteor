@@ -330,3 +330,7 @@ p + p { margin-top: 12px; }
   .carte-gamme, .carte-gamme:first-child { grid-column: span 1; }
   .fiche > div, .coord > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* Animations (css/animations-pme.css) : couleurs d'ANTEOR */
+:root { --ap-accent: #0b6b45; --ap-fond: #0e4a33; --ap-halo: rgba(11, 107, 69, .10); }
+.menu .ap-deroule-btn { color: var(--texte-2); }

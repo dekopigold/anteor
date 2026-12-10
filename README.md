@@ -68,6 +68,7 @@ HTML, CSS et JavaScript sans compilation. Seule bibliothèque : GSAP 3.15.1 (ave
 Tester en local : `py -m http.server 8080 --directory anteor` puis http://localhost:8080 (vérifier à 375 px et sur ordinateur).
 
 Publier sur GitHub Pages (compte `dekopigold`) : créer le dépôt `anteor`, pousser sur `main`, le workflow `.github/workflows/static.yml` déploie. Adresse : https://dekopigold.github.io/anteor/
+- Animations : `css/animations-pme.css` et `js/animations-pme.js` (sans bibliothèque, environ 4 Ko compressés), réglés sur la balise `<script>` en bas de `index.html` et `produits.html`. Ajoutés : bouton magnétique, halo qui suit la souris et carte inclinée (cartes des activités, produits, actualités), curseur personnalisé, menu déroulant des gammes sous « Produits », bouton retour en haut. Les quatre effets liés à la souris ne tournent que sur ordinateur, et rien ne bouge si le téléphone demande moins d'animations. Le reste (menu collant, apparition au défilement, défilement doux, survol) existait déjà.
 
 ## Google
 
