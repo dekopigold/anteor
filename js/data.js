@@ -9,14 +9,7 @@ const SITE = {
   sousTitre: 'Groupe Savana',
   depuis: 2008,
   formeJuridique: 'SAS',
-  slogan: 'Semences, protection des cultures et nutrition des plantes au Togo',
-  // Carrousel sous la photo du haut de page : un message par diapositive.
-  // Les deux premiers forment l'ancienne accroche ; le troisième reprend la section « À propos ».
-  accroche: [
-    'Filiale du groupe Savana, ANTEOR SAS approvisionne depuis 2008 en intrants les agriculteurs, les coopératives et les revendeurs togolais.',
-    "Nous vendons aussi à l'industrie des produits chimiques et des solutions de traitement de l'eau.",
-    'Nos techniciens suivent les producteurs dans les différentes régions du pays et les conseillent sur le choix des produits et leur emploi.',
-  ],
+  slogan: 'Semences, traitements et engrais pour les producteurs du Togo',
   whatsapp: '22891815726',          // numéro de la page Facebook et de East-West Seed
   telephone: '+228 91 81 57 26',
   telephone2: '+228 97 73 91 98',
@@ -53,7 +46,7 @@ const DIRECTEUR = {
 const GAMMES = [
   { titre: 'Semences', image: 'img/photos/gamme-semences.webp', texte: 'Maïs hybride SEMAX5 et semences maraîchères East-West Seed : tomates DIVA F1 et ANITA F1, piment PIQUANTE RED F1, betterave JOLY RED.' },
   { titre: 'Protection des cultures', image: 'img/photos/gamme-insecticides.webp', texte: "Insecticides, herbicides et fongicides, dont des solutions contre la chenille légionnaire d'automne." },
-  { titre: 'Nutrition des plantes', image: 'img/photos/gamme-fongicides.webp', texte: 'Engrais et biostimulants, comme SMARTFOIL et BIOSOL / MYCO’SOL, pour nourrir les cultures et les aider à résister aux stress.' },
+  { titre: 'Nutrition des plantes', image: 'img/photos/gamme-fongicides.webp', texte: 'Engrais et biostimulants, dont SMARTFOIL et BIOSOL / MYCO’SOL.' },
   { titre: 'Biocontrôle', image: 'img/photos/gamme-biocontrole.webp', texte: "Pièges contre les mouches des fruits et produits d'origine biologique." },
   { titre: 'Eau et industrie', image: 'img/photos/gamme-herbicides.webp', texte: "Traitement de l'eau, produits chimiques industriels, produits de contrôle non destructif et chaussures de sécurité." }
 ];
@@ -70,7 +63,7 @@ const PRODUITS = [
     nom: 'SMARTFOIL',
     image: 'img/photos/produit-smartfoil.webp',
     type: 'Biostimulant',
-    texte: 'Biostimulant qui aide les cultures à supporter les stress abiotiques, comme la chaleur ou le manque d’eau, pour de meilleurs rendements.',
+    texte: 'Biostimulant qui aide les cultures à mieux supporter la chaleur et le manque d’eau.',
     prix: 'Prix sur demande'
   },
   {
@@ -91,7 +84,7 @@ const PRODUITS = [
     nom: 'Piège INVADER',
     image: 'img/photos/produit-piege-invader.webp',
     type: 'Biocontrôle',
-    texte: 'Un second piège contre les mêmes mouches des fruits. Nous vous indiquons lequel des deux convient à votre verger.',
+    texte: 'Autre piège contre les mêmes mouches des fruits. Dites-nous comment est votre verger, nous vous dirons lequel prendre.',
     prix: 'Prix sur demande'
   },
   {
@@ -150,6 +143,6 @@ const FAQ = [
   { q: 'Pourquoi acheter uniquement des produits homologués ?', r: 'Un produit homologué a été évalué par les autorités pour son efficacité sur les cultures et les ravageurs visés, et pour ses risques sur la santé et l’environnement. Son étiquette indique la dose, le délai avant récolte et les précautions à suivre. Les produits non homologués ou de contrebande n’offrent aucune de ces garanties et peuvent être contrefaits.' },
   { q: 'Comment vérifier qu’un produit est homologué ?', r: 'Regardez l’étiquette : elle doit être en français, indiquer le numéro d’homologation, la matière active, le fabricant et le mode d’emploi. Au Togo, la Direction de la Protection des Végétaux (ministère de l’Agriculture) peut confirmer le statut d’un produit. Vous pouvez aussi nous demander : nous vous montrons les références de chaque produit que nous vendons.' },
   { q: 'Qu’est-ce que l’homologation régionale en Afrique de l’Ouest ?', r: 'Les pays de la CEDEAO, avec la Mauritanie et le Tchad, ont harmonisé l’homologation des pesticides (règlement C/REG.3/05/2008). Le Comité Ouest-Africain d’Homologation des Pesticides (COAHP), appuyé par le CILSS, évalue les produits pour 17 États dont le Togo. Il prend progressivement le relais du Comité Sahélien des Pesticides (CSP), qui couvre les neuf pays du CILSS. Une autorisation régionale permet la vente dans chaque pays membre, sous le contrôle des autorités nationales.' },
-  { q: 'Les produits de biocontrôle sont-ils aussi homologués ?', r: 'Oui. Les biopesticides (à base de micro-organismes, d’extraits de plantes ou de substances naturelles) suivent eux aussi une procédure d’homologation, avec une évaluation adaptée. Naturel ne veut pas dire sans règles : il faut respecter la dose et le mode d’emploi de l’étiquette.' },
-  { q: 'Comment limiter les résidus de pesticides sur mes récoltes ?', r: 'Utilisez un produit homologué pour votre culture, à la dose indiquée, et respectez le délai avant récolte inscrit sur l’étiquette. Ne mélangez pas les produits sans conseil. Le biocontrôle aide à réduire les résidus, ce qui compte pour la vente sur les marchés et à l’export. Demandez-nous conseil pour construire un programme de traitement adapté.' }
+  { q: 'Les produits de biocontrôle sont-ils aussi homologués ?', r: 'Oui. Les biopesticides (à base de micro-organismes, d’extraits de plantes ou de substances naturelles) suivent eux aussi une procédure d’homologation, avec une évaluation adaptée. Comme pour les autres produits, respectez la dose et le mode d’emploi de l’étiquette.' },
+  { q: 'Comment limiter les résidus de pesticides sur mes récoltes ?', r: 'Utilisez un produit homologué pour votre culture, à la dose indiquée, et respectez le délai avant récolte inscrit sur l’étiquette. Ne mélangez pas les produits sans conseil. Le biocontrôle aide aussi à réduire les résidus, ce qui compte si vous vendez à l’export. Nous pouvons vous aider à établir votre calendrier de traitement.' }
 ];
