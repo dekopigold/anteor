@@ -5,10 +5,7 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Textes de base
-  // Slogan : le dernier mot (« Togo ») est souligné en vert anis
-  const slogan = $('.js-slogan');
-  const coupe = SITE.slogan.lastIndexOf(' ');
-  slogan.innerHTML = `${esc(SITE.slogan.slice(0, coupe + 1))}<span class="souligne">${esc(SITE.slogan.slice(coupe + 1))}</span>`;
+  $('.js-slogan').textContent = SITE.slogan;
   $('.js-adresse').textContent = SITE.adresse;
   $('.js-bp').textContent = SITE.bp;
   $('.js-tel').textContent = SITE.telephone;
@@ -158,108 +155,5 @@
     }, zone);
     sections.forEach((s) => obs.observe(s));
     new IntersectionObserver(([e]) => { if (e.isIntersecting) marquer(''); }, zone).observe($('#accueil'));
-  }
-
-  // Chiffres du haut de page : compteur qui monte une seule fois quand la ligne entre à l'écran.
-  // Le texte final est déjà dans le HTML (visible sans JavaScript et avec mouvement réduit).
-  const comptes = $$('.js-compte');
-  if (comptes.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const milliers = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); // 1420 -> 1 420
-    // Tous les chiffres passent à leur valeur de départ en même temps, puis montent l'un après l'autre
-    const preparer = (el) => {
-      const texte = el.textContent;
-      const fin = parseInt(texte.replace(/\D/g, ''), 10);
-      const debut = parseInt(el.dataset.debut || '0', 10);
-      const format = el.dataset.debut ? String : milliers; // une année s'écrit sans espace
-      el.style.minWidth = el.getBoundingClientRect().width + 'px'; // largeur fixe : rien ne bouge autour
-      el.textContent = format(debut);
-      return () => {
-        const duree = 1600, t0 = performance.now();
-        const pas = (t) => {
-          const p = Math.min((t - t0) / duree, 1);
-          const e = 1 - Math.pow(1 - p, 4);
-          el.textContent = p < 1 ? format(Math.round(debut + (fin - debut) * e)) : texte;
-          if (p < 1) requestAnimationFrame(pas); else el.style.minWidth = '';
-        };
-        requestAnimationFrame(pas);
-      };
-    };
-    const obs = new IntersectionObserver((entrees) => {
-      entrees.forEach((en) => {
-        if (!en.isIntersecting) return;
-        obs.unobserve(en.target);
-        $$('.js-compte', en.target).map(preparer).forEach((lancer, i) => setTimeout(lancer, i * 120));
-      });
-    }, { threshold: 0.4 });
-    obs.observe($('.hero__chiffres'));
-  }
-
-  // Carrousel de présentation sous la photo : fondu lent, points, pause.
-  // Mouvement réduit : pas de défilement automatique, les points restent.
-  const defile = $('.js-defile');
-  if (defile) {
-    const diapos = SITE.accroche;
-    const zone = $('.js-diapos', defile);
-    const points = $('.js-points', defile);
-    const pause = $('.js-pause', defile);
-    zone.innerHTML = diapos.map((t, i) => `<p class="defile__diapo" role="group" aria-roledescription="diapositive" aria-label="${i + 1} sur ${diapos.length}">${esc(t)}</p>`).join('');
-    points.innerHTML = diapos.map((_, i) => `<button type="button" class="defile__point" aria-label="Afficher le message ${i + 1}"></button>`).join('');
-    const lesDiapos = $$('.defile__diapo', zone);
-    const lesPoints = $$('.defile__point', points);
-    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let actuel = 0, minuteur = 0, enPause = calme, survol = false;
-    const montrer = (n) => {
-      actuel = (n + diapos.length) % diapos.length;
-      lesDiapos.forEach((d, i) => { d.classList.toggle('actif', i === actuel); d.setAttribute('aria-hidden', i !== actuel); });
-      lesPoints.forEach((b, i) => b.setAttribute('aria-current', i === actuel ? 'true' : 'false'));
-    };
-    const relancer = () => {
-      clearInterval(minuteur);
-      zone.setAttribute('aria-live', enPause ? 'polite' : 'off'); // pas d'annonce à chaque changement automatique
-      if (!enPause && !survol) minuteur = setInterval(() => montrer(actuel + 1), 6000);
-    };
-    const majPause = () => {
-      defile.classList.toggle('en-pause', enPause);
-      pause.setAttribute('aria-label', enPause ? 'Relancer le défilement' : 'Mettre en pause le défilement');
-      relancer();
-    };
-    lesPoints.forEach((b, i) => b.addEventListener('click', () => { montrer(i); relancer(); }));
-    pause.addEventListener('click', () => { enPause = !enPause; majPause(); });
-    defile.addEventListener('mouseenter', () => { survol = true; relancer(); });
-    defile.addEventListener('mouseleave', () => { survol = false; relancer(); });
-    defile.addEventListener('focusin', () => { survol = true; relancer(); });
-    defile.addEventListener('focusout', (e) => { if (!defile.contains(e.relatedTarget)) { survol = false; relancer(); } });
-    document.addEventListener('visibilitychange', () => { survol = document.hidden; relancer(); });
-    montrer(0);
-    majPause();
-  }
-
-  // Titre du haut de page : une lumière vert anis suit la souris sur les lettres.
-  // Souris seulement ; rien sur écran tactile ni si le visiteur demande moins d'animations.
-  const titre = $('.hero__titre');
-  if (titre && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-    let lueur = null, image = 0, px = 0, py = 0;
-    const placer = () => {
-      image = 0;
-      const r = lueur.getBoundingClientRect();
-      lueur.style.setProperty('--lx', `${px - r.left}px`);
-      lueur.style.setProperty('--ly', `${py - r.top}px`);
-    };
-    titre.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const h1 = $('h1', titre);
-      if (h1.querySelector('.ligne')) return; // l'entrée du titre (lignes masquées) n'est pas finie
-      if (!lueur) {
-        lueur = document.createElement('div');
-        lueur.className = 'hero__lueur';
-        lueur.setAttribute('aria-hidden', 'true');
-        lueur.innerHTML = h1.innerHTML;
-        titre.appendChild(lueur);
-      }
-      px = e.clientX; py = e.clientY;
-      titre.classList.add('allume');
-      if (!image) image = requestAnimationFrame(placer);
-    });
-    titre.addEventListener('pointerleave', () => titre.classList.remove('allume'));
   }
 })();
